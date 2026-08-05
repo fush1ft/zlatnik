@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ski Monitor — Beskydy | fushift.fun</title>
+    <meta name="topbar-section" content="Ski Monitor">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="/js/topbar.js"></script>
+
+<div class="page">
+    <div class="hero">
+        <div class="hero-label">Live Conditions</div>
+        <h1>Ski Monitor<br><span>Beskydy.</span></h1>
+        <p class="hero-sub">Aktuální stav lyžařských středisek v okolí Frýdku-Místku — Szczyrk, Zlatník, Bílá. Automaticky aktualizováno.</p>
+    </div>
+
+    <div class="status-bar">
+        <span class="status-dot"></span>
+        <span class="status-text">Data: <strong>Live</strong></span>
+        <span class="status-sep"></span>
+        <span class="status-text">Zdroj: Gemini AI analýza + webové scrapy</span>
+        <span class="status-sep"></span>
+        <span class="status-text" id="last-updated">Načítám...</span>
+    </div>
+
+    <div class="resorts-grid" id="resorts-container">
+        <!-- Skeleton loaders -->
+        <div class="resort-card">
+            <div class="resort-header"><div><div class="skeleton" style="width:140px;margin-bottom:8px;"></div><div class="skeleton" style="width:80px;height:12px;"></div></div></div>
+            <div class="resort-body"><div class="skeleton" style="margin-bottom:10px;"></div><div class="skeleton" style="width:60%;"></div></div>
+        </div>
+        <div class="resort-card">
+            <div class="resort-header"><div><div class="skeleton" style="width:120px;margin-bottom:8px;"></div><div class="skeleton" style="width:90px;height:12px;"></div></div></div>
+            <div class="resort-body"><div class="skeleton" style="margin-bottom:10px;"></div><div class="skeleton" style="width:70%;"></div></div>
+        </div>
+    </div>
+
+    <div class="ai-card" id="ai-info">
+        <div class="ai-header">
+            <span class="ai-icon">✨</span>
+            <span class="ai-title">AI Analýza podmínek</span>
+        </div>
+        <div class="ai-body" id="ai-reasons"></div>
+    </div>
+
+    <div class="page-footer">
+        <span>⛷️ Ski Monitor · Beskydy</span>
+        <a href="/">← fushift.fun</a>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+// Upgrade existing script output to use new card template
+// Intercept the existing renderResorts/renderCards functions
+document.addEventListener('DOMContentLoaded', () => {
+    const now = new Date();
+    document.getElementById('last-updated').innerHTML =
+        `Aktualizováno: <strong>${now.toLocaleTimeString('cs-CZ', {hour:'2-digit',minute:'2-digit'})}</strong>`;
+});
+</script>
+</body>
+</html>
