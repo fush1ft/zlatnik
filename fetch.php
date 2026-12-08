@@ -14,7 +14,7 @@ if (PHP_SAPI !== 'cli') { http_response_code(403); exit; }
 
 date_default_timezone_set('Europe/Prague');
 
-const UA = 'fushift-ski-monitor/2.0 (+https://fushift.fun/zlatnik/; fushift@gmail.com)';
+const UA = 'fushift-ski-monitor/2.0 (+https://github.com/fush1ft/zlatnik)';
 const TRANSITOUS = 'https://api.transitous.org/api/v6/plan';
 const DAY_NAMES = [
     'pondeli' => 0, 'utery' => 1, 'streda' => 2, 'ctvrtek' => 3,
