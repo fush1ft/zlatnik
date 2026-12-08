@@ -16,7 +16,7 @@ Files in `deploy/`:
 | `crontab.txt` | the one cron line |
 | `cron-install.sh` | installs the cron line idempotently and checks there is exactly one |
 | `post-deploy-check.sh` | checks the page (200), `fetch.php` over the web (403) and that `data.json` is fresh |
-| `rollback.sh` | restores the recorded backup through a temp dir and two renames; the cron line is removed only after the restore succeeded |
+| `rollback.sh` | restores the recorded backup, staging in `/home/admin/backups` and swapping with two renames; the cron line is removed only after a fully clean swap |
 
 ## 1. Back up the current app (outside the webroot)
 
@@ -162,27 +162,29 @@ B=$(cat /home/admin/backups/zlatnik.last)       # trailing whitespace / CR strip
 [ -d "$B" ] || exit 1                          # backup missing
 [ -f "$B/index.html" ] || exit 1               # backup incomplete
 case "$B" in /var/www/html/*) exit 1;; esac    # backup inside the webroot
+# /var/www/html and /home/admin/backups must be on the same filesystem
+[ "$(stat -c %d /var/www/html)" = "$(stat -c %d /home/admin/backups)" ] || exit 1
+# no leftover .zlatnik.* (from an older rollback version) in the webroot
 
-# 2) restore into a temp dir NEXT TO live (same filesystem), live untouched
-sudo -n cp -a "$B" /var/www/html/.zlatnik.restore-$TS
+# 2) restore into a temp dir in backups, OUTSIDE the webroot; live untouched
+sudo -n cp -a "$B" /home/admin/backups/zlatnik.restore-$TS
 
-# 3) the temp dir must be a complete site
-sudo -n test -f /var/www/html/.zlatnik.restore-$TS/index.html || exit 1
+# 3) the restore dir must be a complete site
+sudo -n test -f /home/admin/backups/zlatnik.restore-$TS/index.html || exit 1
 
-# 4) swap with two renames, both inside /var/www/html (same filesystem, atomic)
-sudo -n mv /var/www/html/zlatnik /var/www/html/.zlatnik.swap-$TS
-sudo -n mv /var/www/html/.zlatnik.restore-$TS /var/www/html/zlatnik
-#    if the second rename fails, the script renames .zlatnik.swap-$TS back to live
+# 4) swap with two renames (same filesystem, atomic)
+sudo -n mv /var/www/html/zlatnik /home/admin/backups/zlatnik.failed-$TS
+sudo -n mv /home/admin/backups/zlatnik.restore-$TS /var/www/html/zlatnik
+#    if the second rename fails, the script renames zlatnik.failed-$TS back to live
 
-# 5) move the replaced v2 OUT of the webroot
-sudo -n mv /var/www/html/.zlatnik.swap-$TS /home/admin/backups/zlatnik.failed-$TS
+# 5) check: live has index.html
 
-# 6) only now remove the zlatnik cron line (both forms, other lines kept; no crontab -r)
+# 6) only after a fully clean swap: remove the zlatnik cron line (both forms, other lines kept; no crontab -r)
 ```
 
-- `$TS` is `YYYYmmdd-HHMMSS-<pid>`, so two runs in the same second never collide.
-- The replaced v2 ends up in `/home/admin/backups/zlatnik.failed-$TS`, never in the webroot. The two dot dirs `.zlatnik.restore-$TS` and `.zlatnik.swap-$TS` exist in the webroot only for the moment of the swap. If a step fails, the script moves the leftover temp dir to `/home/admin/backups/zlatnik.restore-broken-$TS`; if that move also fails it prints a `WARNING` with the path, to be moved by hand.
-- **Filesystems:** steps 2 to 4 stay inside `/var/www/html`, so the renames in the swap are atomic even if `/home` is on another filesystem. Step 5 goes from `/var/www/html` to `/home/admin/backups`; if those are different filesystems, `mv` there is a copy followed by a delete, not atomic. That is safe because live is already restored by then. Check with `df /var/www/html /home/admin/backups`.
+- `$TS` is `YYYYmmdd-HHMMSS-<pid>`, so two runs in the same second never collide. It can be preset, e.g. `TS=test1 bash rollback.sh`.
+- **Nothing is staged in the webroot.** On node1 `/var/www/html` and `/home/admin/backups` are on the same filesystem (Checker gate 3: both on `/dev/mmcblk0p2`, `stat -c %d` = 45826), so a rename between them is atomic. The restore copy (`zlatnik.restore-$TS`) and the replaced v2 (`zlatnik.failed-$TS`) both live in `/home/admin/backups`. The script never creates `.zlatnik.*` in `/var/www/html`, and the guard stops it if the two paths are ever on different filesystems.
+- **Every failure exits non-zero, and the cron line is not removed.** The cron line is removed only after a fully clean swap. Restore dirs left in backups by an earlier failed or killed run are only reported as a `NOTE`; they are outside the webroot.
 - The backup is copied with `cp -a`, which keeps owner, modes and setgid.
 - If the crontab held only the zlatnik line, step 6 rewrites it as a comment line instead of writing an empty crontab.
 - Nothing is deleted by the rollback.
@@ -191,9 +193,62 @@ After the rollback, check that the old page is back:
 
 ```bash
 curl -sI https://fushift.fun/zlatnik/ | head -1        # 200
-ls -A /var/www/html | grep zlatnik                     # only "zlatnik", no .zlatnik.restore-* / .zlatnik.swap-* / .zlatnik.failed-*
+ls -A /var/www/html | grep zlatnik                     # only "zlatnik", no .zlatnik.*
+ls -d /home/admin/backups/zlatnik.*                    # backup, zlatnik.failed-<TS> (replaced v2), maybe zlatnik.restore-<TS> from a failed run
 crontab -l 2>/dev/null | grep -cE '(/var/www/html/zlatnik/fetch\.php|cd /var/www/html/zlatnik && /usr/bin/php fetch\.php)'   # 0
 ```
+
+## 9. Recovery if the rollback is killed between the two renames
+
+If `rollback.sh` is killed (ssh drop, Ctrl-C, OOM) **after** `mv live SWAP` and **before** `mv RESTORE live`, the site is down: `/var/www/html/zlatnik` is missing. Nothing was deleted, and the cron line is still there. Both copies are in backups:
+
+| Path | What it is |
+|---|---|
+| `/var/www/html/zlatnik` | **missing** (this is live) |
+| `/home/admin/backups/zlatnik.failed-$TS` (`SWAP`) | the **failed v2** that was live just before |
+| `/home/admin/backups/zlatnik.restore-$TS` (`RESTORE`) | the **good backup copy** (the old site) |
+| `/home/admin/backups/zlatnik.bak-*` (path in `zlatnik.last`) | the original backup, untouched |
+
+1. Look at the state:
+
+```bash
+ls -A /var/www/html | grep zlatnik                          # "zlatnik" missing
+ls -d /home/admin/backups/zlatnik.failed-* /home/admin/backups/zlatnik.restore-*
+ls /home/admin/backups/zlatnik.failed-*/ /home/admin/backups/zlatnik.restore-*/
+#   zlatnik.failed-*  = v2 (has fetch.php)
+#   zlatnik.restore-* = old site (has api.php, script.js, style.css)
+```
+
+If several `$TS` exist, use the pair with the same `$TS` from the killed run.
+
+2a. **Put live back as it was (v2)**, ending the rollback:
+
+```bash
+sudo -n mv /home/admin/backups/zlatnik.failed-$TS /var/www/html/zlatnik
+```
+
+2b. **Or finish the rollback** and put the old site live:
+
+```bash
+sudo -n mv /home/admin/backups/zlatnik.restore-$TS /var/www/html/zlatnik
+```
+
+   2c. **Or simply rerun** `bash /home/admin/backups/zlatnik-deploy/rollback.sh`. With live missing it skips the first rename, moves its own restore copy of the recorded backup to live, and then removes the cron line. The restore dir of the killed run stays in backups (reported as a `NOTE`).
+
+   After 2b the cron line is still installed. Remove only the zlatnik line, keeping every other line (no `crontab -r`). If that line is the only one in the crontab, this leaves it in place; remove it with `crontab -e` after František's OK:
+
+```bash
+kept=$(crontab -l 2>/dev/null | grep -vF '/var/www/html/zlatnik/fetch.php' | grep -vF 'cd /var/www/html/zlatnik && /usr/bin/php fetch.php')
+[ -n "$kept" ] && printf '%s\n' "$kept" | crontab -
+```
+
+3. Check:
+
+```bash
+curl -sI https://fushift.fun/zlatnik/ | head -1        # 200
+```
+
+Never run 2a and 2b together: the second `mv` would move its source *into* the existing live directory.
 
 ## What the job does
 
