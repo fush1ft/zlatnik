@@ -219,36 +219,59 @@ ls /home/admin/backups/zlatnik.failed-*/ /home/admin/backups/zlatnik.restore-*/
 #   zlatnik.restore-* = old site (has api.php, script.js, style.css)
 ```
 
-If several `$TS` exist, use the pair with the same `$TS` from the killed run.
+The two dirs of one killed run share the same suffix: `zlatnik.failed-<TS>` and `zlatnik.restore-<TS>` have the same `<TS>` (`YYYYmmdd-HHMMSS-<pid>`).
 
-2a. **Put live back as it was (v2)**, ending the rollback:
+2. **Recommended, safe default: rerun the rollback script (2c).** It needs no `$TS`:
+
+```bash
+bash /home/admin/backups/zlatnik-deploy/rollback.sh
+```
+
+   With live missing it skips the first rename, copies the recorded backup to its own restore dir in backups, moves that copy to live, and then removes the cron line. It ends with `restored ...` and `zlatnik cron lines left: 0`, exit 0. The `zlatnik.restore-<TS>` and `zlatnik.failed-<TS>` dirs of the killed run stay in backups (the restore dir is reported as a `NOTE`); they are outside the webroot and nothing is deleted.
+
+3. **Manual fallbacks (only if 2c cannot run).** First set `TS` to the suffix of the newest pair and check that both dirs exist:
+
+```bash
+BK=/home/admin/backups
+ls -1dt "$BK"/zlatnik.failed-* "$BK"/zlatnik.restore-* 2>/dev/null   # newest first; the pair of the killed run shares one <TS>
+newest=$(ls -1dt "$BK"/zlatnik.failed-* "$BK"/zlatnik.restore-* 2>/dev/null | head -n 1)
+TS=${newest##*/}; TS=${TS#zlatnik.failed-}; TS=${TS#zlatnik.restore-}
+echo "TS=$TS"
+if [ -n "$TS" ] && [ -d "$BK/zlatnik.failed-$TS" ] && [ -d "$BK/zlatnik.restore-$TS" ]; then
+  echo "OK: pair found"
+else
+  echo "STOP: no complete failed/restore pair for TS=$TS, do not continue with 3a/3b"
+fi
+```
+
+   Continue only after `OK: pair found`. If several runs left dirs, check the listing and set `TS=<suffix>` by hand to the right pair.
+
+3a. **Put live back as it was (v2)**, ending the rollback:
 
 ```bash
 sudo -n mv /home/admin/backups/zlatnik.failed-$TS /var/www/html/zlatnik
 ```
 
-2b. **Or finish the rollback** and put the old site live:
+3b. **Or finish the rollback** and put the old site live:
 
 ```bash
 sudo -n mv /home/admin/backups/zlatnik.restore-$TS /var/www/html/zlatnik
 ```
 
-   2c. **Or simply rerun** `bash /home/admin/backups/zlatnik-deploy/rollback.sh`. With live missing it skips the first rename, moves its own restore copy of the recorded backup to live, and then removes the cron line. The restore dir of the killed run stays in backups (reported as a `NOTE`).
-
-   After 2b the cron line is still installed. Remove only the zlatnik line, keeping every other line (no `crontab -r`). If that line is the only one in the crontab, this leaves it in place; remove it with `crontab -e` after František's OK:
+   After 3b the cron line is still installed. Remove only the zlatnik line, keeping every other line (no `crontab -r`). If that line is the only one in the crontab, this leaves it in place; remove it with `crontab -e` after František's OK:
 
 ```bash
 kept=$(crontab -l 2>/dev/null | grep -vF '/var/www/html/zlatnik/fetch.php' | grep -vF 'cd /var/www/html/zlatnik && /usr/bin/php fetch.php')
 [ -n "$kept" ] && printf '%s\n' "$kept" | crontab -
 ```
 
-3. Check:
+4. Check:
 
 ```bash
 curl -sI https://fushift.fun/zlatnik/ | head -1        # 200
 ```
 
-Never run 2a and 2b together: the second `mv` would move its source *into* the existing live directory.
+Never run 3a and 3b together: the second `mv` would move its source *into* the existing live directory.
 
 ## What the job does
 
