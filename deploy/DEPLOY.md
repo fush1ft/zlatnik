@@ -16,7 +16,7 @@ Files in `deploy/`:
 | `crontab.txt` | the one cron line |
 | `cron-install.sh` | installs the cron line idempotently and checks there is exactly one |
 | `post-deploy-check.sh` | checks the page (200), `fetch.php` over the web (403) and that `data.json` is fresh |
-| `rollback.sh` | restores the recorded backup; stops before changing anything if the backup is missing |
+| `rollback.sh` | restores the recorded backup through a temp dir and two renames; the cron line is removed only after the restore succeeded |
 
 ## 1. Back up the current app (outside the webroot)
 
@@ -28,6 +28,7 @@ set -euo pipefail
 TS=$(date +%Y%m%d-%H%M%S)
 B=/home/admin/backups/zlatnik.bak-$TS
 mkdir -p /home/admin/backups
+chmod 750 /home/admin/backups
 sudo -n cp -a /var/www/html/zlatnik "$B"
 [ -f "$B/index.html" ] || { echo "FAIL: backup incomplete: $B"; exit 1; }
 echo "$B" > /home/admin/backups/zlatnik.last
@@ -35,16 +36,24 @@ cat /home/admin/backups/zlatnik.last          # must print /home/admin/backups/z
 ls -la "$B" /var/www/html/zlatnik             # same files, owner and modes
 ```
 
+Copy the deploy scripts **outside the webroot**, so the rollback and the checks never depend on `/var/www/html/zlatnik/deploy/` and nothing from `deploy/` is served publicly:
+
+```bash
+# on the box, from the checkout of the merged branch
+rsync -a deploy/ admin@node1:/home/admin/backups/zlatnik-deploy/
+# on node1
+ls -l /home/admin/backups/zlatnik-deploy/     # DEPLOY.md, cron-install.sh, crontab.txt, post-deploy-check.sh, rollback.sh
+```
+
 ## 2. Copy the files (runtime only, no tests or tools)
 
-Run this on the box, from a checkout of the merged branch:
+Run this on the box, from a checkout of the merged branch. Only runtime files are sent: `deploy/`, tests, tools and docs are not included, so nothing from `deploy/` reaches the webroot.
 
 ```bash
 rsync -av --delete \
   --include='/index.html' --include='/fetch.php' \
   --include='/assets/***' --include='/vendor/***' \
   --include='/data/' --include='/data/resorts.json' \
-  --include='/deploy/***' \
   --exclude='*' \
   ./ admin@node1:/tmp/zlatnik-v2/
 ```
@@ -66,7 +75,7 @@ The cron job runs as `admin` and writes `data/data.json`. The web server only re
 sudo -n chown -R admin:www-data /var/www/html/zlatnik
 sudo -n find /var/www/html/zlatnik -type d -exec chmod 755 {} +
 sudo -n find /var/www/html/zlatnik -type f -exec chmod 644 {} +
-chmod 755 /var/www/html/zlatnik/deploy/*.sh
+sudo -n find /var/www/html/zlatnik -maxdepth 1 -name 'deploy'   # must print nothing: deploy/ is not shipped
 ```
 
 `fetch.php` refuses to run over HTTP and returns 403 (CLI guard on its first line), so it can stay in the web root. Step 6 checks this after the deploy.
@@ -82,7 +91,7 @@ ls -la data/data.json                                    # -rw-r--r-- admin, abo
 ## 5. Install the cron job (user admin, idempotent)
 
 ```bash
-bash /var/www/html/zlatnik/deploy/cron-install.sh
+bash /home/admin/backups/zlatnik-deploy/cron-install.sh
 ```
 
 The script removes any earlier zlatnik fetcher line and then adds the line from `deploy/crontab.txt`:
@@ -94,8 +103,10 @@ The script removes any earlier zlatnik fetcher line and then adds the line from 
 It finishes with `OK: exactly 1 zlatnik cron line for user admin`, or exits 1. Running it twice still leaves one line. Equivalent by hand:
 
 ```bash
-( crontab -l 2>/dev/null | grep -vF '/var/www/html/zlatnik/fetch.php'; grep -E '^\*/30 ' /var/www/html/zlatnik/deploy/crontab.txt ) | crontab -
-crontab -l | grep -cF '/var/www/html/zlatnik/fetch.php'     # must be 1
+# drops earlier zlatnik fetcher lines in both forms (new "/var/www/html/zlatnik/fetch.php", old "cd /var/www/html/zlatnik && /usr/bin/php fetch.php")
+D=/home/admin/backups/zlatnik-deploy
+( crontab -l 2>/dev/null | grep -vF '/var/www/html/zlatnik/fetch.php' | grep -vF 'cd /var/www/html/zlatnik && /usr/bin/php fetch.php'; grep -E '^\*/30 ' "$D/crontab.txt" ) | crontab -
+crontab -l | grep -cE '(/var/www/html/zlatnik/fetch\.php|cd /var/www/html/zlatnik && /usr/bin/php fetch\.php)'     # must be 1
 ```
 
 With `--quiet`, the log only gets errors: a failed source, or a run that kept the old data.
@@ -103,7 +114,7 @@ With `--quiet`, the log only gets errors: a failed source, or a run that kept th
 ## 6. Post-deploy check
 
 ```bash
-bash /var/www/html/zlatnik/deploy/post-deploy-check.sh
+bash /home/admin/backups/zlatnik-deploy/post-deploy-check.sh
 ```
 
 It checks three things and ends with `POST-DEPLOY OK` or `POST-DEPLOY FAILED` (exit 1):
@@ -136,14 +147,7 @@ To undo it, remove that one line and run `sudo -n nginx -t && sudo -n systemctl 
 
 ## 8. Rollback
 
-The rollback script must not live only inside `/var/www/html/zlatnik/`, because that directory is the one being replaced. Before step 2, copy the deploy scripts from the box checkout to a folder outside the webroot:
-
-```bash
-# on the box, from the checkout of the merged branch
-rsync -a deploy/ admin@node1:/home/admin/backups/zlatnik-deploy/
-```
-
-Then on node1, for a rollback:
+The deploy scripts are already outside the webroot, in `/home/admin/backups/zlatnik-deploy/` (step 1). For a rollback:
 
 ```bash
 bash /home/admin/backups/zlatnik-deploy/rollback.sh
@@ -152,27 +156,43 @@ bash /home/admin/backups/zlatnik-deploy/rollback.sh
 What `rollback.sh` does, in this order:
 
 ```bash
-LAST=/home/admin/backups/zlatnik.last
-[ -s "$LAST" ] || exit 1
-B=$(cat "$LAST")
-[ -d "$B" ] || exit 1                       # stops BEFORE changing anything if the backup is missing
-# refuse a backup inside the webroot
-case "$B" in /var/www/html/*) exit 1;; esac
+# 1) guards: stop BEFORE changing anything
+[ -s /home/admin/backups/zlatnik.last ] || exit 1
+B=$(cat /home/admin/backups/zlatnik.last)       # trailing whitespace / CR stripped
+[ -d "$B" ] || exit 1                          # backup missing
+[ -f "$B/index.html" ] || exit 1               # backup incomplete
+case "$B" in /var/www/html/*) exit 1;; esac    # backup inside the webroot
 
-# 1) remove the zlatnik cron line (idempotent, other lines kept)
-# 2) TS=$(date +%Y%m%d-%H%M%S)-$$
-sudo -n mv /var/www/html/zlatnik "/var/www/html/.zlatnik.failed-$TS" && sudo -n cp -a "$B" /var/www/html/zlatnik
+# 2) restore into a temp dir NEXT TO live (same filesystem), live untouched
+sudo -n cp -a "$B" /var/www/html/.zlatnik.restore-$TS
+
+# 3) the temp dir must be a complete site
+sudo -n test -f /var/www/html/.zlatnik.restore-$TS/index.html || exit 1
+
+# 4) swap with two renames, both inside /var/www/html (same filesystem, atomic)
+sudo -n mv /var/www/html/zlatnik /var/www/html/.zlatnik.swap-$TS
+sudo -n mv /var/www/html/.zlatnik.restore-$TS /var/www/html/zlatnik
+#    if the second rename fails, the script renames .zlatnik.swap-$TS back to live
+
+# 5) move the replaced v2 OUT of the webroot
+sudo -n mv /var/www/html/.zlatnik.swap-$TS /home/admin/backups/zlatnik.failed-$TS
+
+# 6) only now remove the zlatnik cron line (both forms, other lines kept; no crontab -r)
 ```
 
-- The failed v2 is moved aside into a hidden dot directory, not deleted. Nothing is removed.
-- The backup is copied back with `cp -a`, which keeps owner, modes and setgid.
-- The dot directory is not removed by this procedure.
+- `$TS` is `YYYYmmdd-HHMMSS-<pid>`, so two runs in the same second never collide.
+- The replaced v2 ends up in `/home/admin/backups/zlatnik.failed-$TS`, never in the webroot. The two dot dirs `.zlatnik.restore-$TS` and `.zlatnik.swap-$TS` exist in the webroot only for the moment of the swap. If a step fails, the script moves the leftover temp dir to `/home/admin/backups/zlatnik.restore-broken-$TS`; if that move also fails it prints a `WARNING` with the path, to be moved by hand.
+- **Filesystems:** steps 2 to 4 stay inside `/var/www/html`, so the renames in the swap are atomic even if `/home` is on another filesystem. Step 5 goes from `/var/www/html` to `/home/admin/backups`; if those are different filesystems, `mv` there is a copy followed by a delete, not atomic. That is safe because live is already restored by then. Check with `df /var/www/html /home/admin/backups`.
+- The backup is copied with `cp -a`, which keeps owner, modes and setgid.
+- If the crontab held only the zlatnik line, step 6 rewrites it as a comment line instead of writing an empty crontab.
+- Nothing is deleted by the rollback.
 
 After the rollback, check that the old page is back:
 
 ```bash
 curl -sI https://fushift.fun/zlatnik/ | head -1        # 200
-crontab -l 2>/dev/null | grep -cF '/var/www/html/zlatnik/fetch.php'   # 0
+ls -A /var/www/html | grep zlatnik                     # only "zlatnik", no .zlatnik.restore-* / .zlatnik.swap-* / .zlatnik.failed-*
+crontab -l 2>/dev/null | grep -cE '(/var/www/html/zlatnik/fetch\.php|cd /var/www/html/zlatnik && /usr/bin/php fetch\.php)'   # 0
 ```
 
 ## What the job does
