@@ -1,0 +1,1473 @@
+{
+ "origin": {
+  "name": "Frýdek-Místek, autobusové nádraží",
+  "stopId": "cz-JDF-merged_jdf:stop:17239",
+  "lat": 49.6833,
+  "lon": 18.35
+ },
+ "radiusKm": 60,
+ "resorts": [
+  {
+   "id": "palkovice",
+   "name": "Ski Palkovice – Za domem",
+   "place": "Palkovice",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.6253,
+   "lon": 18.3157,
+   "kmFromFM": 6.9,
+   "web": null,
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": null,
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": null,
+    "from": null,
+    "to": null,
+    "litSlopes": null,
+    "note": "Osvětlené sjezdovky; dny večerního provozu areál zveřejňuje jen na Facebooku.",
+    "source": "OpenStreetMap / megaubytovani.cz"
+   },
+   "bus": {
+    "stopId": "cz-JDF-merged_jdf:stop:34174",
+    "stopName": "Palkovice, Tomis parkoviště",
+    "walkKm": 0.8,
+    "baseline": {
+     "minutes": 21,
+     "transfers": 1,
+     "firstDep": "07:11",
+     "lastBack": "21:11",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "malenovice",
+   "name": "Ski Malenovice",
+   "place": "Malenovice",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.5664,
+   "lon": 18.4118,
+   "kmFromFM": 13.7,
+   "web": "http://www.skimalenovice.cz/",
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": [
+     "Ski Malenovice",
+     "Lyžařské středisko POMA Malenovice"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": null,
+    "from": null,
+    "to": null,
+    "litSlopes": [
+     "3 osvětlené sjezdovky (OSM)"
+    ],
+    "note": "Dny a hodiny večerního provozu areál neuvádí.",
+    "source": "OpenStreetMap"
+   },
+   "bus": {
+    "stopId": "cz-JDF-merged_jdf:stop:7727:est:3",
+    "stopName": "Malenovice, parkoviště",
+    "walkKm": 1.1,
+    "baseline": null
+   },
+   "note": null
+  },
+  {
+   "id": "opalena",
+   "name": "Ski areál Opálená",
+   "place": "Pstruží (Ondřejník)",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.5544,
+   "lon": 18.3153,
+   "kmFromFM": 14.5,
+   "web": null,
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": [
+     "Ski Areál Opálená"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": null,
+    "from": null,
+    "to": null,
+    "litSlopes": [
+     "hlavní sjezdovka"
+    ],
+    "note": "Sjezdovka je osvětlená; dny večerního provozu neuvádí.",
+    "source": "beskydyportal.cz"
+   },
+   "bus": {
+    "stopId": "cz-JDF-merged_jdf:stop:7417:est:1",
+    "stopName": "Pstruží, škola",
+    "walkKm": 1.3,
+    "baseline": {
+     "minutes": 33,
+     "transfers": 0,
+     "firstDep": "06:54",
+     "lastBack": "22:35",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "svinorky",
+   "name": "Sviňorky",
+   "place": "Morávka",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.5902,
+   "lon": 18.5188,
+   "kmFromFM": 16.0,
+   "web": null,
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": null,
+    "live": null
+   },
+   "evening": {
+    "offered": null,
+    "note": "Večerní lyžování neověřeno.",
+    "source": null
+   },
+   "bus": {
+    "stopId": "cz-JDF-merged_jdf:stop:16005",
+    "stopName": "Morávka, Lipové",
+    "walkKm": 0.6,
+    "baseline": {
+     "minutes": 40,
+     "transfers": 0,
+     "firstDep": "06:49",
+     "lastBack": "21:58",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": "Malý areál bez online hlášení sněhu."
+  },
+  {
+   "id": "reka",
+   "name": "Ski areál Řeka",
+   "place": "Řeka",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.6153,
+   "lon": 18.5771,
+   "kmFromFM": 18.0,
+   "web": null,
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": [
+     "Ski areál Řeka"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": null,
+    "note": "Večerní lyžování neověřeno.",
+    "source": null
+   },
+   "bus": {
+    "stopId": "cz-JDF-merged_jdf:stop:6454",
+    "stopName": "Řeka, konečná",
+    "walkKm": 0.4,
+    "baseline": {
+     "minutes": 51,
+     "transfers": 1,
+     "firstDep": "09:07",
+     "lastBack": "20:41",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "zlatnik",
+   "name": "Ski Zlatník",
+   "place": "Krásná – Vyšní Mohelnice",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.5345,
+   "lon": 18.5031,
+   "kmFromFM": 19.9,
+   "web": "http://www.skizlatnik.cz/",
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": [
+     "Biocel - Zlatník"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": [
+     4,
+     5
+    ],
+    "from": "18:00",
+    "to": "21:00",
+    "litSlopes": [
+     "Levá",
+     "Pravá"
+    ],
+    "note": "Pátek a sobota podle vbeskydech.cz; web areálu uvádí jen sobotu.",
+    "source": "vbeskydech.cz, skizlatnik.cz"
+   },
+   "bus": {
+    "stopId": "cz-JDF-merged_jdf:stop:28690",
+    "stopName": "Krásná, Vyšní Mohelnice, Zlatník",
+    "walkKm": 0.3,
+    "baseline": {
+     "minutes": 48,
+     "transfers": 0,
+     "firstDep": "06:59",
+     "lastBack": "18:05",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "javorovy",
+   "name": "Javorový vrch",
+   "place": "Třinec – Oldřichovice",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.631,
+   "lon": 18.6309,
+   "kmFromFM": 21.0,
+   "web": "https://www.lanovkajavorovy.cz/",
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": [
+     "Javorový Vrch"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": false,
+    "note": "Večerní lyžování areál neuvádí.",
+    "source": null
+   },
+   "bus": {
+    "stopId": "cz-JDF-merged_jdf:stop:19511",
+    "stopName": "Třinec, Oldřichovice, ves",
+    "walkKm": 1.6,
+    "baseline": {
+     "minutes": 64,
+     "transfers": 1,
+     "firstDep": "06:30",
+     "lastBack": "21:05",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "skalka",
+   "name": "Ski areál Skalka",
+   "place": "Ostrava – Vřesina",
+   "country": "CZ",
+   "area": "Ostrava",
+   "lat": 49.8172,
+   "lon": 18.1384,
+   "kmFromFM": 21.3,
+   "web": null,
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": null,
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": null,
+    "from": null,
+    "to": null,
+    "litSlopes": null,
+    "note": "Osvětlený areál; dny večerního provozu neověřeny.",
+    "source": "skistec.cz"
+   },
+   "bus": {
+    "stopId": "cz-JDF-merged_jdf:stop:24396:est:2",
+    "stopName": "Vřesina, hřbitov",
+    "walkKm": 0.9,
+    "baseline": null
+   },
+   "note": null
+  },
+  {
+   "id": "pustevny",
+   "name": "Pustevny",
+   "place": "Prostřední Bečva",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.4906,
+   "lon": 18.2571,
+   "kmFromFM": 22.4,
+   "web": "https://www.pustevny.cz/",
+   "sources": {
+    "holidayinfo": "pustevny",
+    "lyzovani": [
+     "Pustevny"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": false,
+    "note": "Večerní lyžování areál neuvádí.",
+    "source": null
+   },
+   "bus": {
+    "stopId": "cz-IDZK_17003",
+    "stopName": "Prostřední Bečva, Pustevny konečná",
+    "walkKm": 0.7,
+    "baseline": {
+     "minutes": 123,
+     "transfers": 2,
+     "firstDep": "07:11",
+     "lastBack": "17:45",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "visalaje",
+   "name": "Radegast – Visalaje",
+   "place": "Krásná – Visalaje",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.5162,
+   "lon": 18.5296,
+   "kmFromFM": 22.6,
+   "web": null,
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": [
+     "Lyžařský areál Radegast - Visalaje"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": null,
+    "note": "Večerní lyžování neověřeno.",
+    "source": null
+   },
+   "bus": {
+    "stopId": "cz-JDF-merged_jdf:stop:24705",
+    "stopName": "Krásná, hotel Visalaje",
+    "walkKm": 0.3,
+    "baseline": {
+     "minutes": 53,
+     "transfers": 0,
+     "firstDep": "06:59",
+     "lastBack": "18:00",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "grun",
+   "name": "Ski park Gruň",
+   "place": "Staré Hamry",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.4914,
+   "lon": 18.4715,
+   "kmFromFM": 23.1,
+   "web": "https://www.skipark-grun.cz/",
+   "sources": {
+    "holidayinfo": "grun",
+    "lyzovani": [
+     "Ski MSA Grůň"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": false,
+    "note": "Bez večerního lyžování (XML areálu: nightskiing = ne).",
+    "source": "holidayinfo.cz"
+   },
+   "bus": {
+    "stopId": "cz-JDF-merged_jdf:stop:21014",
+    "stopName": "Staré Hamry, u kostela",
+    "walkKm": 2.8,
+    "baseline": {
+     "minutes": 58,
+     "transfers": 2,
+     "firstDep": "08:26",
+     "lastBack": "15:07",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "kocianka",
+   "name": "Kocianka",
+   "place": "Čeladná – Podolánky",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.4648,
+   "lon": 18.3417,
+   "kmFromFM": 24.3,
+   "web": null,
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": [
+     "Čeladná - Kocianka"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": null,
+    "from": null,
+    "to": null,
+    "litSlopes": [
+     "2 osvětlené sjezdovky (OSM)"
+    ],
+    "note": "Dny večerního provozu neuvádí.",
+    "source": "OpenStreetMap"
+   },
+   "bus": {
+    "stopId": "cz-JDF-merged_jdf:stop:1085",
+    "stopName": "Čeladná, Podolánky, Plucnarka",
+    "walkKm": 0.9,
+    "baseline": {
+     "minutes": 64,
+     "transfers": 1,
+     "firstDep": "07:54",
+     "lastBack": "17:00",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "bila",
+   "name": "Ski Bílá",
+   "place": "Bílá",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.4415,
+   "lon": 18.4588,
+   "kmFromFM": 28.0,
+   "web": "https://www.skibila.cz/",
+   "sources": {
+    "holidayinfo": "bila",
+    "lyzovani": [
+     "Bílá"
+    ],
+    "live": "bila_html"
+   },
+   "evening": {
+    "offered": true,
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from": "18:00",
+    "to": "21:00",
+    "litSlopes": [
+     "Javořinka",
+     "Zelená",
+     "Jižní I",
+     "Jižní II",
+     "Snowpark",
+     "Dětský park"
+    ],
+    "note": "Sever (lanovka): Javořinka, Zelená. Jih (kotva): Jižní I a II, Snowpark. Konkrétní večery vypisuje areál týden dopředu.",
+    "source": "skibila.cz"
+   },
+   "bus": {
+    "stopId": "cz-JDF-merged_jdf:stop:12874",
+    "stopName": "Bílá, střed",
+    "walkKm": 0.2,
+    "baseline": {
+     "minutes": 50,
+     "transfers": 0,
+     "firstDep": "06:54",
+     "lastBack": "19:01",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "mezivodi",
+   "name": "Ski Mezivodí",
+   "place": "Bílá – Mezivodí",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.4244,
+   "lon": 18.4032,
+   "kmFromFM": 29.0,
+   "web": null,
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": [
+     "Ski Mezivodí"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": null,
+    "note": "Večerní lyžování neověřeno.",
+    "source": null
+   },
+   "bus": {
+    "stopId": "cz-JDF-merged_jdf:stop:8236",
+    "stopName": "Bílá, Mezivodí",
+    "walkKm": 0.5,
+    "baseline": {
+     "minutes": 55,
+     "transfers": 0,
+     "firstDep": "06:54",
+     "lastBack": "18:54",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "sachova",
+   "name": "U Sachovy studánky",
+   "place": "Horní Bečva",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.4163,
+   "lon": 18.3405,
+   "kmFromFM": 29.7,
+   "web": null,
+   "sources": {
+    "holidayinfo": "usachovy_stud",
+    "lyzovani": [
+     "Horní Bečva - U Sachovy studánky"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": null,
+    "note": "Večerní lyžování neověřeno.",
+    "source": null
+   },
+   "bus": {
+    "stopId": "cz-IDZK_17720",
+    "stopName": "Horní Bečva, přehrada",
+    "walkKm": 1.5,
+    "baseline": null
+   },
+   "note": null
+  },
+  {
+   "id": "raliska",
+   "name": "Rališka",
+   "place": "Horní Bečva",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.4143,
+   "lon": 18.3136,
+   "kmFromFM": 30.0,
+   "web": "https://www.raliska.cz/",
+   "sources": {
+    "holidayinfo": "raliska",
+    "lyzovani": [
+     "Rališka"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": null,
+    "from": "17:30",
+    "to": "20:30",
+    "litSlopes": [
+     "všechny sjezdovky"
+    ],
+    "note": "Večerní lyžování v sezóně; dny podle aktuálního provozu.",
+    "source": "raliska.cz"
+   },
+   "bus": {
+    "stopId": "cz-JDF-merged_jdf:stop:30880",
+    "stopName": "Horní Bečva, přehrada",
+    "walkKm": 1.1,
+    "baseline": {
+     "minutes": 73,
+     "transfers": 0,
+     "firstDep": "07:11",
+     "lastBack": "19:02",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "severka",
+   "name": "Severka",
+   "place": "Dolní Lomná",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.5176,
+   "lon": 18.7087,
+   "kmFromFM": 31.7,
+   "web": "https://www.severka.eu/",
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": [
+     "Velký Polom - Severka"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": null,
+    "note": "Večerní lyžování neověřeno.",
+    "source": null
+   },
+   "bus": {
+    "stopId": "cz-JDF-merged_jdf:stop:10286",
+    "stopName": "Mosty u Jablunkova, Šance, škola",
+    "walkKm": 2.7,
+    "baseline": {
+     "minutes": 129,
+     "transfers": 2,
+     "firstDep": "07:07",
+     "lastBack": "20:37",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "solan",
+   "name": "Soláň",
+   "place": "Velké Karlovice – Bzové",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.3956,
+   "lon": 18.2535,
+   "kmFromFM": 32.7,
+   "web": null,
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": [
+     "Soláň"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": null,
+    "from": null,
+    "to": null,
+    "litSlopes": [
+     "2 osvětlené sjezdovky (OSM)"
+    ],
+    "note": "Dny večerního provozu neuvádí.",
+    "source": "OpenStreetMap"
+   },
+   "bus": {
+    "stopId": "cz-IDZK_17086",
+    "stopName": "Velké Karlovice, Bzové-Soláň, tur. chata",
+    "walkKm": 0.7,
+    "baseline": {
+     "minutes": 111,
+     "transfers": 2,
+     "firstDep": "07:11",
+     "lastBack": "18:45",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "soszow",
+   "name": "Soszów",
+   "place": "Wisła",
+   "country": "PL",
+   "area": "Beskid Śląski",
+   "lat": 49.6397,
+   "lon": 18.8153,
+   "kmFromFM": 33.8,
+   "web": "https://wislaskiarena.pl/",
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": null,
+    "live": null
+   },
+   "evening": {
+    "offered": null,
+    "note": "Večerní lyžování neověřeno.",
+    "source": null
+   },
+   "bus": null,
+   "note": null
+  },
+  {
+   "id": "stok",
+   "name": "Stok Ski",
+   "place": "Wisła – Jawornik",
+   "country": "PL",
+   "area": "Beskid Śląski",
+   "lat": 49.6615,
+   "lon": 18.8211,
+   "kmFromFM": 34.0,
+   "web": null,
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": null,
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": null,
+    "from": null,
+    "to": null,
+    "litSlopes": [
+     "Trasa 1–4"
+    ],
+    "note": "Večerní lyžování podle webu areálu (polsky „jazda wieczorna“).",
+    "source": "OpenStreetMap"
+   },
+   "bus": null,
+   "note": null
+  },
+  {
+   "id": "czantoria",
+   "name": "Czantoria",
+   "place": "Ustroń",
+   "country": "PL",
+   "area": "Beskid Śląski",
+   "lat": 49.6905,
+   "lon": 18.8245,
+   "kmFromFM": 34.1,
+   "web": "https://www.czantoria.net/",
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": null,
+    "live": null
+   },
+   "evening": {
+    "offered": null,
+    "note": "Večerní lyžování neověřeno.",
+    "source": null
+   },
+   "bus": null,
+   "note": null
+  },
+  {
+   "id": "jezerne",
+   "name": "Jezerné",
+   "place": "Velké Karlovice",
+   "country": "CZ",
+   "area": "Javorníky",
+   "lat": 49.3766,
+   "lon": 18.2742,
+   "kmFromFM": 34.5,
+   "web": null,
+   "sources": {
+    "holidayinfo": "jezerne",
+    "lyzovani": [
+     "Jezerné"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": null,
+    "note": "Večerní lyžování neověřeno.",
+    "source": null
+   },
+   "bus": {
+    "stopId": "cz-IDZK_17357",
+    "stopName": "Velké Karlovice, Jezerné",
+    "walkKm": null,
+    "baseline": null
+   },
+   "note": null
+  },
+  {
+   "id": "mosty",
+   "name": "Ski areál Mosty u Jablunkova",
+   "place": "Mosty u Jablunkova",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.5252,
+   "lon": 18.7631,
+   "kmFromFM": 34.6,
+   "web": null,
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": [
+     "Mosty u Jablunkova"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": null,
+    "from": null,
+    "to": null,
+    "litSlopes": [
+     "sjezdové tratě"
+    ],
+    "note": "Areál uvádí osvětlení tratí; dny večerního provozu neuvádí.",
+    "source": "aldr.cz"
+   },
+   "bus": {
+    "stopId": "cz-JDF-merged_jdf:stop:30160",
+    "stopName": "Mosty u Jablunkova, Centrum",
+    "walkKm": 0.8,
+    "baseline": {
+     "minutes": 82,
+     "transfers": 2,
+     "firstDep": "06:30",
+     "lastBack": "21:06",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "razula",
+   "name": "Razula",
+   "place": "Velké Karlovice",
+   "country": "CZ",
+   "area": "Javorníky",
+   "lat": 49.3669,
+   "lon": 18.3544,
+   "kmFromFM": 35.2,
+   "web": null,
+   "sources": {
+    "holidayinfo": "razula",
+    "lyzovani": [
+     "Razula"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": null,
+    "note": "Večerní lyžování neověřeno.",
+    "source": null
+   },
+   "bus": null,
+   "note": "Zastávku zatím nemám ověřenou."
+  },
+  {
+   "id": "skolnity",
+   "name": "Skolnity",
+   "place": "Wisła",
+   "country": "PL",
+   "area": "Beskid Śląski",
+   "lat": 49.6514,
+   "lon": 18.8561,
+   "kmFromFM": 36.6,
+   "web": "https://www.skolnity.pl/",
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": null,
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from": "17:00",
+    "to": "21:00",
+    "litSlopes": null,
+    "note": "Večerní lyžování podle webu areálu (polsky „jazda wieczorna“).",
+    "source": "skolnity.pl"
+   },
+   "bus": {
+    "stopId": "pl-Polish-Trains_77024_RAIL_1_1",
+    "stopName": "Wisła Dziechcinka (vlak)",
+    "walkKm": 0.7,
+    "baseline": {
+     "minutes": 147,
+     "transfers": 2,
+     "firstDep": "07:07",
+     "lastBack": "20:14",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "kycerka",
+   "name": "Kyčerka",
+   "place": "Velké Karlovice",
+   "country": "CZ",
+   "area": "Javorníky",
+   "lat": 49.3547,
+   "lon": 18.2909,
+   "kmFromFM": 36.8,
+   "web": null,
+   "sources": {
+    "holidayinfo": "kycerka",
+    "lyzovani": [
+     "Kyčerka - Velké Karlovice"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": null,
+    "note": "Večerní lyžování neověřeno.",
+    "source": null
+   },
+   "bus": {
+    "stopId": "cz-IDZK_17669",
+    "stopName": "Velké Karlovice, Pluskovec, střed",
+    "walkKm": 0.5,
+    "baseline": {
+     "minutes": 136,
+     "transfers": 2,
+     "firstDep": "09:06",
+     "lastBack": null,
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "siglany",
+   "name": "Siglany",
+   "place": "Wisła",
+   "country": "PL",
+   "area": "Beskid Śląski",
+   "lat": 49.6334,
+   "lon": 18.8673,
+   "kmFromFM": 37.6,
+   "web": null,
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": null,
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from": "17:00",
+    "to": "21:00",
+    "litSlopes": null,
+    "note": "Večerní lyžování podle webu areálu (polsky „jazda wieczorna“).",
+    "source": "siglany.pl"
+   },
+   "bus": null,
+   "note": null
+  },
+  {
+   "id": "kempaland",
+   "name": "Kempaland",
+   "place": "Bukovec",
+   "country": "CZ",
+   "area": "Beskydy",
+   "lat": 49.555,
+   "lon": 18.8363,
+   "kmFromFM": 37.8,
+   "web": null,
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": [
+     "Bukovec - Kempaland"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": null,
+    "from": null,
+    "to": null,
+    "litSlopes": [
+     "Kempaland 600 m"
+    ],
+    "note": "Osvětlené večerní lyžování; dny neuvádí.",
+    "source": "OpenStreetMap / kempaland.cz"
+   },
+   "bus": {
+    "stopId": "cz-JDF-merged_jdf:stop:15359",
+    "stopName": "Bukovec, Ski areál - Kempaland",
+    "walkKm": 0.2,
+    "baseline": {
+     "minutes": 130,
+     "transfers": 2,
+     "firstDep": "08:07",
+     "lastBack": "20:32",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "karolinka",
+   "name": "Skiareál Karolinka",
+   "place": "Karolinka",
+   "country": "CZ",
+   "area": "Vsetínské vrchy",
+   "lat": 49.3469,
+   "lon": 18.2539,
+   "kmFromFM": 38.0,
+   "web": "https://www.skikarolinka.cz/",
+   "sources": {
+    "holidayinfo": "slan_karolinka",
+    "lyzovani": [
+     "Karolinka"
+    ],
+    "live": "karolinka_html"
+   },
+   "evening": {
+    "offered": true,
+    "days": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "from": "17:30",
+    "to": "20:30",
+    "litSlopes": [
+     "hlavní sjezdovka"
+    ],
+    "note": "V sezóně středa až sobota; aktuální týden vypisuje web areálu.",
+    "source": "skikarolinka.cz"
+   },
+   "bus": {
+    "stopId": "cz-IDZK_17151",
+    "stopName": "Karolinka, Horebečví",
+    "walkKm": 0.6,
+    "baseline": {
+     "minutes": 131,
+     "transfers": 2,
+     "firstDep": "07:11",
+     "lastBack": "19:09",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "makov",
+   "name": "Ski Makov",
+   "place": "Makov",
+   "country": "SK",
+   "area": "Javorníky",
+   "lat": 49.3444,
+   "lon": 18.4761,
+   "kmFromFM": 38.8,
+   "web": "http://www.skimakov.sk/",
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": null,
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": [
+     2,
+     4,
+     5
+    ],
+    "from": "18:00",
+    "to": "20:30",
+    "litSlopes": [
+     "sjezdovka č. 1 (1200 m)",
+     "sjezdovka č. 3 (300 m)"
+    ],
+    "note": "Středa, pátek, sobota.",
+    "source": "skimakov.sk"
+   },
+   "bus": {
+    "stopId": "sk-SAD-Zilina_S-5924e923",
+    "stopName": "Makov, Labaje",
+    "walkKm": 1.3,
+    "baseline": null
+   },
+   "note": "Autobusem prakticky nedostupné (přes Žilinu, víc než 4 h)."
+  },
+  {
+   "id": "nowaosada",
+   "name": "Nowa Osada",
+   "place": "Wisła",
+   "country": "PL",
+   "area": "Beskid Śląski",
+   "lat": 49.6384,
+   "lon": 18.8923,
+   "kmFromFM": 39.4,
+   "web": "https://www.nowaosada.pl/",
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": null,
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from": "17:00",
+    "to": "22:00",
+    "litSlopes": [
+     "všechny sjezdovky"
+    ],
+    "note": "Přestávka 15:45–17:00.",
+    "source": "nowaosada.pl"
+   },
+   "bus": null,
+   "note": null
+  },
+  {
+   "id": "kasarne",
+   "name": "Kasárne Javorníky",
+   "place": "Makov – Kasárne",
+   "country": "SK",
+   "area": "Javorníky",
+   "lat": 49.3267,
+   "lon": 18.3779,
+   "kmFromFM": 39.7,
+   "web": "https://kasarnejavorniky.sk/",
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": null,
+    "live": null
+   },
+   "evening": {
+    "offered": null,
+    "note": "Večerní lyžování neověřeno.",
+    "source": null
+   },
+   "bus": null,
+   "note": "Bez rozumného spojení veřejnou dopravou."
+  },
+  {
+   "id": "cienkow",
+   "name": "Cieńków / Klepki",
+   "place": "Wisła – Malinka",
+   "country": "PL",
+   "area": "Beskid Śląski",
+   "lat": 49.6308,
+   "lon": 18.9292,
+   "kmFromFM": 42.1,
+   "web": "https://klepki.wisla.pl/",
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": null,
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from": null,
+    "to": "21:00",
+    "litSlopes": null,
+    "note": "Večerní lyžování podle webu areálu (polsky „jazda wieczorna“).",
+    "source": "klepki.wisla.pl"
+   },
+   "bus": null,
+   "note": null
+  },
+  {
+   "id": "zlotygron",
+   "name": "Złoty Groń",
+   "place": "Istebna",
+   "country": "PL",
+   "area": "Beskid Śląski",
+   "lat": 49.571,
+   "lon": 18.9101,
+   "kmFromFM": 42.2,
+   "web": "https://www.zlotygron.pl/",
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": null,
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from": null,
+    "to": "21:00",
+    "litSlopes": null,
+    "note": "Večerní lyžování podle webu areálu (polsky „jazda wieczorna“).",
+    "source": "zlotygron.pl"
+   },
+   "bus": null,
+   "note": null
+  },
+  {
+   "id": "kohutka",
+   "name": "Kohútka",
+   "place": "Nový Hrozenkov",
+   "country": "CZ",
+   "area": "Javorníky",
+   "lat": 49.2969,
+   "lon": 18.2346,
+   "kmFromFM": 43.8,
+   "web": "http://www.kohutka.ski/",
+   "sources": {
+    "holidayinfo": "kohutka",
+    "lyzovani": [
+     "Kohútka"
+    ],
+    "live": null
+   },
+   "evening": {
+    "offered": null,
+    "note": "Večerní lyžování neověřeno.",
+    "source": null
+   },
+   "bus": {
+    "stopId": "cz-IDZK_17174",
+    "stopName": "Nový Hrozenkov, Vranča, konečná",
+    "walkKm": 1.4,
+    "baseline": {
+     "minutes": 149,
+     "transfers": 2,
+     "firstDep": "09:06",
+     "lastBack": "15:30",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "bialykrzyz",
+   "name": "Biały Krzyż",
+   "place": "Szczyrk – Salmopol",
+   "country": "PL",
+   "area": "Beskid Śląski",
+   "lat": 49.6725,
+   "lon": 18.9673,
+   "kmFromFM": 44.4,
+   "web": "https://bialykrzyz.com.pl/",
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": null,
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from": null,
+    "to": "20:00",
+    "litSlopes": null,
+    "note": "Večerní lyžování podle webu areálu (polsky „jazda wieczorna“).",
+    "source": "bialykrzyz.com.pl"
+   },
+   "bus": null,
+   "note": null
+  },
+  {
+   "id": "bsa",
+   "name": "Beskid Sport Arena",
+   "place": "Szczyrk",
+   "country": "PL",
+   "area": "Beskid Śląski",
+   "lat": 49.7184,
+   "lon": 18.9989,
+   "kmFromFM": 46.8,
+   "web": "https://beskidsportarena.pl/",
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": null,
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from": "17:00",
+    "to": "20:00",
+    "litSlopes": null,
+    "note": "Večerní lyžování podle webu areálu (polsky „jazda wieczorna“).",
+    "source": "beskidsportarena.pl"
+   },
+   "bus": {
+    "stopId": "pl-Komunikacja-Beskidzka_22937:42852",
+    "stopName": "Szczyrk Widokowa",
+    "walkKm": 0.3,
+    "baseline": {
+     "minutes": 190,
+     "transfers": 5,
+     "firstDep": null,
+     "lastBack": "19:04",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "smr",
+   "name": "Szczyrk Mountain Resort",
+   "place": "Szczyrk",
+   "country": "PL",
+   "area": "Beskid Śląski",
+   "lat": 49.6907,
+   "lon": 19.0117,
+   "kmFromFM": 47.6,
+   "web": "https://www.szczyrkowski.pl/",
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": null,
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from": "18:00",
+    "to": "21:00",
+    "litSlopes": [
+     "trasa 1",
+     "trasa 3"
+    ],
+    "note": "Od 26. 12.",
+    "source": "szczyrkowski.pl"
+   },
+   "bus": {
+    "stopId": "pl-Komunikacja-Beskidzka_22937:42852",
+    "stopName": "Szczyrk Widokowa",
+    "walkKm": 1.5,
+    "baseline": {
+     "minutes": 190,
+     "transfers": 5,
+     "firstDep": null,
+     "lastBack": "19:04",
+     "checked": "2026-12-12"
+    }
+   },
+   "note": null
+  },
+  {
+   "id": "zwardon",
+   "name": "Zwardoń",
+   "place": "Zwardoń",
+   "country": "PL",
+   "area": "Beskid Żywiecki",
+   "lat": 49.501,
+   "lon": 18.9814,
+   "kmFromFM": 49.8,
+   "web": null,
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": null,
+    "live": null
+   },
+   "evening": {
+    "offered": null,
+    "note": "Večerní lyžování neověřeno.",
+    "source": null
+   },
+   "bus": null,
+   "note": null
+  },
+  {
+   "id": "velkaraca",
+   "name": "Snowparadise Veľká Rača",
+   "place": "Oščadnica",
+   "country": "SK",
+   "area": "Kysucké Beskydy",
+   "lat": 49.4126,
+   "lon": 18.9351,
+   "kmFromFM": 51.8,
+   "web": "https://www.snowparadise.sk/",
+   "sources": {
+    "holidayinfo": null,
+    "lyzovani": null,
+    "live": null
+   },
+   "evening": {
+    "offered": true,
+    "days": null,
+    "from": null,
+    "to": null,
+    "litSlopes": [
+     "2200 m sjezdovek"
+    ],
+    "note": "Dny večerního provozu podle webu areálu.",
+    "source": "snowparadise.sk"
+   },
+   "bus": {
+    "stopId": "sk-SAD-Zilina_S-05b4c11f",
+    "stopName": "Oščadnica, Dedovka Veľká Rača",
+    "walkKm": 1.2,
+    "baseline": null
+   },
+   "note": "Autobusem jen s noclehem."
+  }
+ ]
+}

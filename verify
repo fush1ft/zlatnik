@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# ./verify check            lint + tests + offline fetch + headless page check (no live network except theme files)
+# ./verify check --live     additionally runs fetch.php against the live sources (no transit) into a temp file
+# ./verify shots DIR        headless check + screenshots into DIR (uses data/data.json if present)
+set -uo pipefail
+cd "$(dirname "$0")"
+ROOT=$(pwd)
+PY=${PY:-/workspace/.pwvenv/bin/python}; [ -x "$PY" ] || PY=python3
+CACHE=${XDG_CACHE_HOME:-$HOME/.cache}/zlatnik-verify
+fail=0
+step() { printf '\n== %s\n' "$*"; }
+ok()   { printf 'PASS %s\n' "$*"; }
+bad()  { printf 'FAIL %s\n' "$*"; fail=1; }
+
+lint() {
+  step "php lint"
+  for f in fetch.php tests/fetch_test.php; do php -l "$f" >/dev/null && ok "$f" || bad "$f"; done
+  step "js syntax"
+  node --check assets/app.js && ok assets/app.js || bad assets/app.js
+  step "resorts.json"
+  "$PY" - <<'PYEOF' && ok "resorts.json valid" || bad "resorts.json"
+import json, sys
+d = json.load(open('data/resorts.json'))
+ids = [r['id'] for r in d['resorts']]
+assert len(ids) == len(set(ids)), 'duplicate ids'
+for r in d['resorts']:
+    assert 49.0 < r['lat'] < 50.2 and 17.5 < r['lon'] < 19.5, r['id']
+    assert r['kmFromFM'] <= d['radiusKm'], r['id']
+    assert r['country'] in ('CZ', 'SK', 'PL'), r['id']
+    ev = r['evening']
+    assert ev['offered'] in (True, False, None), r['id']
+    if ev.get('days') is not None: assert all(0 <= x <= 6 for x in ev['days']), r['id']
+    if r['bus']: assert r['bus']['stopId'], r['id']
+print(len(ids), 'resorts')
+PYEOF
+  step "no secrets / no emoji in sources"
+  if grep -nE '(api[_-]?key|secret|token|password)\s*[:=]' fetch.php assets/app.js index.html >/dev/null; then bad "secret-looking string"; else ok "no secrets"; fi
+  if "$PY" -c "import re,sys;t=open('index.html').read()+open('assets/app.js').read()+open('assets/app.css').read();sys.exit(1 if re.search('[\U0001F300-\U0001FAFF\u2600-\u27BF]',t) else 0)"; then ok "no emoji"; else bad "emoji found"; fi
+}
+
+tests() {
+  step "parser tests"
+  php tests/fetch_test.php && ok "fetch_test" || bad "fetch_test"
+  step "fetch.php offline (fixtures)"
+  out=$(mktemp -d)/data.json
+  if php fetch.php --fixtures=tests/fixtures --out="$out" --quiet; then
+    "$PY" -c "import json;d=json.load(open('$out'));assert d['version']==2 and d['resorts']['bila']['status']=='open';print('bila open, resorts:',len(d['resorts']))" && ok "offline fetch" || bad "offline fetch output"
+  else bad "offline fetch exit code"; fi
+}
+
+live() {
+  step "fetch.php live (no transit)"
+  out=$(mktemp -d)/data.json
+  php fetch.php --no-transit --out="$out" && ok "live fetch" || bad "live fetch"
+}
+
+serve_root() {
+  # The page links the shared site theme at /css and /js (outside this repo); mirror them for local serving.
+  mkdir -p "$CACHE/root/css" "$CACHE/root/js"
+  for f in css/fushift-theme.css js/fushift-theme.js favicon-32.png; do
+    [ -s "$CACHE/root/$f" ] || curl -fsS -m 20 -o "$CACHE/root/$f" "https://fushift.fun/$f" || true
+  done
+  ln -sfn "$ROOT" "$CACHE/root/zlatnik"
+  if [ ! -s data/data.json ]; then php fetch.php --fixtures=tests/fixtures --out=data/data.json --quiet; fi
+  PORT=${PORT:-8765}
+  (cd "$CACHE/root" && exec "$PY" -m http.server "$PORT" --bind 127.0.0.1 >/dev/null 2>&1) &
+  SRV=$!
+  trap 'kill $SRV 2>/dev/null' EXIT
+  for _ in $(seq 30); do curl -fs "http://127.0.0.1:$PORT/zlatnik/" >/dev/null && break; sleep 0.2; done
+  BASE="http://127.0.0.1:$PORT/zlatnik/"
+}
+
+page() {
+  step "headless page check (Chrome, offline mode)"
+  serve_root
+  "$PY" tools/page_check.py "$BASE" ${SHOTS:+--shots "$SHOTS"} ${NOW:+--now "$NOW"} ${EVENING_NOW:+--evening-now "$EVENING_NOW"} && ok "page" || bad "page"
+}
+
+case "${1:-check}" in
+  check) lint; tests; [ "${2:-}" = "--live" ] && live; page ;;
+  shots) SHOTS="${2:?usage: ./verify shots DIR}"; page ;;
+  *) echo "usage: ./verify check [--live] | ./verify shots DIR"; exit 2 ;;
+esac
+step "result"
+[ $fail = 0 ] && echo "ALL GREEN" || echo "FAILED"
+exit $fail

@@ -1,0 +1,2194 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8" />
+
+<!-- Google Consent Mode v2: výchozí stav ODEPŘENO, aktualizaci provede Google CMP (Ochrana soukromí a zprávy, TCF v2.2).
+     Consent Mode sám o sobě není CMP a neblokuje služby mimo Google – ty hlídá lzSouhlas níže. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'analytics_storage': 'denied', 'wait_for_update': 500});
+</script>
+<!-- Google Analytics 4 přímo v šabloně (GTM agentury odstraněn 11/2026; GA4 nepřidávat i jinam – dvojí počítání).
+     Respektuje Consent Mode: bez souhlasu jen anonymní pingy bez cookies. Rozhodnutí vlastníka 23. 10. 2026. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XHVYP0PDQK"></script>
+<script>
+// Google CMP (TCF) sám Consent Mode nepřepne – souhlas z dialogu se předá sem (účely TCF: 1 ukládání, 3+4 personalizace,
+// 7 měření reklam, 8+9 měření obsahu; dodavatel Google = 755). Bez TCF/souhlasu zůstává „denied“.
+window['gtag_enable_tcf_support'] = true;
+(function () {
+	var pokusy = 0;
+	function prevezmi(d, ok) {
+		if (!ok || !d || (d.eventStatus !== 'tcloaded' && d.eventStatus !== 'useractioncomplete')) { return; }
+		if (d.gdprApplies === false) {
+			gtag('consent', 'update', {'ad_storage': 'granted', 'ad_user_data': 'granted', 'ad_personalization': 'granted', 'analytics_storage': 'granted'});
+			return;
+		}
+		var u = (d.purpose && d.purpose.consents) || {}, g = !!(d.vendor && d.vendor.consents && d.vendor.consents[755]);
+		function ano(x) { return x ? 'granted' : 'denied'; }
+		gtag('consent', 'update', {
+			'analytics_storage': ano(g && u[1] && u[8] && u[9]),
+			'ad_storage': ano(g && u[1]),
+			'ad_user_data': ano(g && u[1] && u[7]),
+			'ad_personalization': ano(g && u[3] && u[4])
+		});
+	}
+	(function cekej() {
+		if (typeof window.__tcfapi === 'function') { window.__tcfapi('addEventListener', 2, prevezmi); }
+		else if (pokusy++ < 50) { setTimeout(cekej, 200); }
+	})();
+})();
+gtag('js', new Date()); gtag('config', 'G-XHVYP0PDQK');
+</script>
+
+<!-- lzSouhlas(ucely, fn): spustí fn až po souhlasu v IAB TCF v2 (Google CMP) se všemi uvedenými účely.
+     Bez CMP nebo bez souhlasu se nespustí nic (bezpečné selhání). gdprApplies=false = mimo EHP, spustí se. -->
+<script>
+window.lzSouhlas = function (ucely, fn) {
+	var hotovo = false, pokusy = 0;
+	function zkus(d) {
+		if (hotovo || !d) { return; }
+		if (d.gdprApplies === false) { hotovo = true; fn(); return; }
+		if (d.eventStatus !== 'tcloaded' && d.eventStatus !== 'useractioncomplete') { return; }
+		for (var i = 0; i < ucely.length; i++) {
+			if (!(d.purpose && d.purpose.consents && d.purpose.consents[ucely[i]])) { return; }
+		}
+		hotovo = true; fn();
+	}
+	(function cekej() {
+		if (typeof window.__tcfapi === 'function') {
+			window.__tcfapi('addEventListener', 2, function (d, ok) { if (ok) { zkus(d); } });
+		} else if (pokusy++ < 50) {
+			setTimeout(cekej, 200);
+		}
+	})();
+};
+</script>
+
+<!-- CMP: dialog souhlasů Google (TCF v2.2), samostatně – reklamy AdSense na webu od 11/2026 nejsou. -->
+<script async src="https://fundingchoicesmessages.google.com/i/pub-0054446103130612?ers=1"></script>
+<script>(function(){function p(){if(!window.frames['googlefcPresent']){if(document.body){var i=document.createElement('iframe');i.style.cssText='width:0;height:0;border:none;z-index:-1000;left:-1000px;top:-1000px;display:none';i.name='googlefcPresent';document.body.appendChild(i);}else{setTimeout(p,0);}}}p();})();</script>
+<!-- Reklama partnera (od 11/2026 místo GTM-TLXRNQC): GAM a Sklik do ploch da_*; s CMP čeká na souhlas v TCF. -->
+<script async src="https://tag.ddata.cz/t/jq6stpzz.js"></script>
+
+<title>Sněhové podmínky na horách | lyžování.cz</title>
+<meta name="description" content="Aktuální sněhové podmínky 8.12.2026 na našich horách - Beskydy, Jeseníky, Chřiby, Javorníky, Jizerské hory, Šumava, Králický sněžník, Krkonoše," />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="canonical" href="https://www.lyzovani.cz/snehove-podminky.asp" />
+
+<meta name="author" content="Lyžování.cz" />
+<meta name="copyright" content="&copy; 2000–2026 Lyžování.cz" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content="@lyzovanicz" />
+<meta property="og:title" content="Sněhové podmínky na horách" />
+
+<meta property="og:url" content="https://www.lyzovani.cz/snehove-podminky.asp" />
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="cs_CZ" />
+<meta property="og:site_name" content="Lyžování.cz" />
+<meta property="og:description" content="Aktuální sněhové podmínky 8.12.2026 na našich horách - Beskydy, Jeseníky, Chřiby, Javorníky, Jizerské hory, Šumava, Králický sněžník, Krkonoše," />
+
+<meta property="og:image" content="https://www.lyzovani.cz/obrazky/og/lyzovani-2026.jpg" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#0054ca" />
+
+<link href="https://www.lyzovani.cz/css/lyzovani-2026.min.css?v=e74a6b8dde" rel="stylesheet" />
+
+         
+<script>
+// lepení reklamních sloupců jen na širokém desktopu (na mobilu se sloupce skládají pod sebe):
+// jQuery a stickem se stahují jen tam a neblokují vykreslení (PageSpeed 10/2026)
+(function () {
+	if (window.innerWidth < 1200) { return; }
+	function nacti(src, hotovo) {
+		var s = document.createElement('script');
+		s.src = src;
+		s.onload = hotovo;
+		document.head.appendChild(s);
+	}
+	nacti('https://www.lyzovani.cz/js/jquery-1.11.0.min.js', function () {
+		nacti('https://www.lyzovani.cz/js/stickem/jquery.stickem.min.js', function () {
+			jQuery(function ($) {
+				$('.containerx').stickem();
+				$('.container').stickem();
+			});
+		});
+	});
+})();
+</script>
+    
+
+
+
+
+</head>
+
+	<body class="lz-2026">
+
+<a class="lz-preskocit" href="#obsah">Přeskočit na obsah</a>
+<div class="reklama-slot slot-da"><div id="da_leaderboard_branding"></div></div>
+<header class="lz-hlavicka">
+	<div class="lz-obal">
+		<a class="lz-logo" href="https://www.lyzovani.cz/" title="Lyžování.cz – úvodní stránka"><img src="https://www.lyzovani.cz/obrazky/logo/logo.svg?v=2026" alt="Lyžování.cz" width="180" height="26"></a>
+		<button class="lz-menu-tlacitko" type="button" aria-expanded="false" aria-controls="lz-menu">Menu</button>
+		<nav class="lz-menu" id="lz-menu" aria-label="Hlavní navigace"><ul>
+			<li><a href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/" aria-current="page">Sníh a provoz</a></li><li><a href="https://www.lyzovani.cz/vleky-sjezdovky-informace/">Areály</a></li><li><a href="https://www.lyzovani.cz/online-webkamery.asp">Webkamery</a></li><li><a href="https://www.lyzovani.cz/cenik-ceny-skipasu-ceska-republika.asp">Ceny skipasů</a></li><li><a href="https://www.lyzovani.cz/predpoved-pocasi.asp">Počasí</a></li><li><a href="https://www.lyzovani.cz/zpravicky.asp">Zprávičky</a></li><li><a href="https://www.lyzovani.cz/svetovy-pohar-v-lyzovani.asp">FIS a závody</a></li><li><a href="https://www.lyzovani.cz/ostatni-srandicky-videa.asp">Videa</a></li><li><a href="https://www.lyzovani.cz/online-firmy.asp">Katalog firem</a></li>
+		</ul></nav>
+		<form class="lz-hledani" action="https://www.lyzovani.cz/hledat.asp" method="get" role="search">
+			<label class="lz-skryte" for="lz-hledani-pole">Najít areál nebo region</label>
+			<input type="search" id="lz-hledani-pole" name="q" placeholder="Najít areál nebo region…" autocomplete="off" maxlength="60"
+				role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lz-naseptavac">
+			<ul class="lz-naseptavac" id="lz-naseptavac" role="listbox" hidden></ul>
+			<button type="submit" class="lz-skryte-tlacitko">Hledat</button>
+		</form>
+	</div>
+</header>
+<nav class="lz-podmenu" aria-label="Podsekce"><div class="lz-obal"><ul><li><a href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/">Česko</a></li><li><a href="https://www.lyzovani.cz/snehove-zpravodajstvi-slovensko.asp">Slovensko</a></li><li><a href="https://www.lyzovani.cz/snehove-zpravodajstvi-rakousko.asp">Rakousko</a></li><li><a href="https://www.lyzovani.cz/snehove-zpravodajstvi-italie.asp">Itálie</a></li><li><a href="https://www.lyzovani.cz/snehove-zpravodajstvi-francie.asp">Francie</a></li><li><a href="https://www.lyzovani.cz/snehove-zpravodajstvi-svycarsko.asp">Švýcarsko</a></li><li><a href="https://www.lyzovani.cz/snehove-zpravodajstvi-slovinsko.asp">Slovinsko</a></li><li><a href="https://www.lyzovani.cz/snehove-zpravodajstvi-bulharsko.asp">Bulharsko</a></li><li><a href="https://www.lyzovani.cz/snehove-zpravodajstvi-nemecko.asp">Německo</a></li><li><a href="https://www.lyzovani.cz/snehove-zpravodajstvi-finsko.asp">Finsko</a></li><li><a href="https://www.lyzovani.cz/snehove-zpravodajstvi-norsko.asp">Norsko</a></li><li><a href="https://www.lyzovani.cz/jarni-prazdniny.asp">Jarní prázdniny</a></li></ul></div></nav>
+		<div class="ram lz-ram">
+			<div class="obsah-ram" id="wrapx">
+			<div class="obsah-box">
+                                         
+				<div class="obsah-radek">
+					<main class="sloupec-hlavni" id="obsah">
+<div class="reklama-slot slot-da"><div id="da_fullbanner"></div></div><h1 class="lz-h1">Sněhové podmínky na horách</h1>
+<div class="blok630"> 
+
+		<h2>Sněhové podmínky</h2>
+                 <p>Aktuální <strong>sněhové podmínky</strong> na horách v České republice.</p> 
+                 
+                 <h3>Sněhové podmínky - Česká Republika</h3>
+                 <p>Sněhové podmínky v dalších státech a lyžařských oblastech:<br/>
+		<a href="https://www.lyzovani.cz/snehove-podminky.asp" title="Sněhové podmínky Česká Republika">Česká Republika</a> - <a href="https://www.lyzovani.cz/snehove-podminky-slovensko.asp" title="Sněhové podmínky Slovensko">Slovensko</a> - <a href="https://www.lyzovani.cz/snehove-podminky-rakousko.asp" title="Sněhové podmínky Rakousko">Rakousko</a> - <a href="https://www.lyzovani.cz/snehove-podminky-italie.asp" title="Sněhové podmínky Itálie">Itálie</a>  
+                 <br/><br/></p>
+                 <p>Vyberte si oblast-pohoří pro přehledné <strong>sněhové podmínky</strong>:</p>
+		<div style="font-size:80%">
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/beskydy/" Title="Sněhové zpravodajství Beskydy">Beskydy</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/bile-karpaty/" Title="Sněhové zpravodajství Bílé Karpaty">Bílé Karpaty</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/hostynske-hory/" Title="Sněhové zpravodajství Hostýnské hory">Hostýnské hory</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/chriby/" Title="Sněhové zpravodajství Chřiby">Chřiby</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/javorniky/" Title="Sněhové zpravodajství Javorníky">Javorníky</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/jeseniky/" Title="Sněhové zpravodajství Jeseníky">Jeseníky</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/jestrebi-hory/" Title="Sněhové zpravodajství Jestřebí hory">Jestřebí hory</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/jistebnicka-vrchovina/" Title="Sněhové zpravodajství Jistebnická vrchovina">Jistebnická vrchovina</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/jizerske-hory/" Title="Sněhové zpravodajství Jizerské hory">Jizerské hory</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/kralicky-sneznik/" Title="Sněhové zpravodajství Králický Sněžník">Králický Sněžník</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/krkonose/" Title="Sněhové zpravodajství Krkonoše">Krkonoše</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/krusne-hory/" Title="Sněhové zpravodajství Krušné hory">Krušné hory</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/luzicke-hory/" Title="Sněhové zpravodajství Lužické hory">Lužické hory</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/oderske-vrchy/" Title="Sněhové zpravodajství Oderské vrchy">Oderské vrchy</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/orlicke-hory/" Title="Sněhové zpravodajství Orlické hory">Orlické hory</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/palavske-vrchy/" Title="Sněhové zpravodajství Pálavské vrchy">Pálavské vrchy</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/slavkovsky-les/" Title="Sněhové zpravodajství Slavkovský les">Slavkovský les</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/smrciny/" Title="Sněhové zpravodajství Smrčiny">Smrčiny</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/sumava/" Title="Sněhové zpravodajství Šumava">Šumava</a>
+		</div>
+                 
+		<div class="oblasti">
+                 <a class="oblasti" href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/vysocina/" Title="Sněhové zpravodajství Vysočina">Vysočina</a>
+		</div>
+                 
+                 </div>
+                 
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Beskydy</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/bila-1.html">Bílá</a></td>
+				<td>45</td>
+				<td>0</td>
+				<td>technický</td>
+				<td>v provozu</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/biocel--zlatnik-1314.html">Biocel - Zlatník</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/bukovec--kempaland-1291.html">Bukovec - Kempaland</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/celadna-kocianka-114.html">Čeladná - Kocianka</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">3.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/cerveny-kamen-v-koprivnici-1354.html">Červený Kámen v Kopřivnici</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>13.12.2024</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-areal-u-sachovy-studanky-649.html">Horní Bečva - U Sachovy studánky</a></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/javorovy-vrch-154.html">Javorový Vrch</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>29.3.2022</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/jezerne-1332.html">Jezerné</a></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/karolinka-1267.html">Karolinka</a></td>
+				<td>40</td>
+				<td></td>
+				<td>technický</td>
+				<td>v provozu</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/kycerka--velke-karlovice-781.html">Kyčerka - Velké Karlovice</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/lysa-hora-4.html">Lysá Hora</a></td>
+				<td>55</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>22.2.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/lyzarske-stredisko-poma-malenovice-1355.html">Lyžařské středisko POMA Malenovice</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">13.12.2024</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/lyzarsky-areal-radegast--visalaje-1356.html">Lyžařský areál Radegast - Visalaje</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>3.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-areal-mosty-u-jablunkova-653.html">Mosty u Jablunkova</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/pustevny-5.html">Pustevny</a></td>
+				<td></td>
+				<td></td>
+				<td>zmrzlý</td>
+				<td>v provozu</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/raliska-1235.html">Rališka</a></td>
+				<td class="sudy">15</td>
+				<td class="sudy">5</td>
+				<td class="sudy">prachový</td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/razula-247.html">Razula</a></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-areal-opalena-1228.html">Ski Areál Opálená</a></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-areal-reka-646.html">Ski areál Řeka</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>13.12.2024</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-malenovice-652.html">Ski Malenovice</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">3.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-mezivodi-644.html">Ski Mezivodí</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-msa-grun-stare-hamry-645.html">Ski MSA Grůň</a></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/solan-6.html">Soláň</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/trestik-674.html">Třeštík</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">7.4.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/velke-karlovice--horal-1293.html">Velké Karlovice - Horal</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>16.3.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/velky-polom-severka-145.html">Velký Polom - Severka</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">3.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/vranca-648.html">Vranča</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>24.2.2023</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/vsacky-cab-1315.html">Vsacký Cáb</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">2.12.2022</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Bílé Karpaty</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/mikulcin-vrch-647.html">Mikulčin Vrch</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-park-filipov-797.html">Ski Park Filipov</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">6.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Hostýnské hory</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/lyzarsky-svah-trnava-u-zlina-sk-lyzarsky-klub-829.html">Lyžařský svah Trnava u Zlína – SK Lyžařský klub</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/lyzarsky-svah-zlin-1285.html">Lyžařský svah Zlín</a></td>
+				<td class="sudy"></td>
+				<td class="sudy">0</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">v provozu</td>
+				<td class="sudy">6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-areal-trnava-u-zlina-826.html">Ski Areál Trnava u Zlína</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>28.2.2023</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-rusava-276.html">Ski Rusava</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">4.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/tesak-31.html">Tesák</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/trojak-32.html">Troják</a></td>
+				<td class="sudy"></td>
+				<td class="sudy">0</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">částečný provoz</td>
+				<td class="sudy">6.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Chřiby</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/brestek-352.html">Břestek</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>4.1.2025</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/osvetimany-272.html">Osvětimany</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">16.3.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/stupava-254.html">Stupava</a></td>
+				<td>40</td>
+				<td>0</td>
+				<td>technický</td>
+				<td>v provozu</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Javorníky</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/kohutka-242.html">Kohůtka</a></td>
+				<td class="sudy">30</td>
+				<td class="sudy">0</td>
+				<td class="sudy">prachový</td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Jeseníky</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/bohemaland-zlate-hory-668.html">Bohemaland Zlaté hory - Příčná</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>29.3.2022</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/branna-656.html">Branná</a></td>
+				<td class="sudy">30</td>
+				<td class="sudy"></td>
+				<td class="sudy">technický</td>
+				<td class="sudy">v provozu</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/cervenohorske-sedlo-7.html">Červenohorské sedlo</a></td>
+				<td>40</td>
+				<td>1</td>
+				<td>technický</td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/filipovice-627.html">Filipovice</a></td>
+				<td class="sudy">80</td>
+				<td class="sudy">5</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/hlubocky-258.html">Hlubočky</a></td>
+				<td>20</td>
+				<td>0</td>
+				<td>technický</td>
+				<td>v provozu</td>
+				<td>6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/karlov-mala-moravka-116.html">Karlov - Malá Morávka</a></td>
+				<td class="sudy">50</td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">v provozu</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/karlova-studanka-659.html">Karlova Studánka - Pradědova aréna</a></td>
+				<td>70</td>
+				<td></td>
+				<td>technický</td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/klepacov-259.html">Klepáčov</a></td>
+				<td class="sudy">55</td>
+				<td class="sudy">0</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/kouty-1237.html">Kouty</a></td>
+				<td>40</td>
+				<td></td>
+				<td>technický</td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/kuncice-1299.html">Kunčice</a></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/lazensky-vrch--lipova--lazne-1309.html">Lázeňský vrch - Lipová - lázně</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>4.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/miroslav-260.html">Miroslav</a></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ostruzna-241.html">Ostružná</a></td>
+				<td>20</td>
+				<td>0</td>
+				<td>zmrzlý</td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/petrikov-143.html">Petříkov</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">4.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/praded-ovcarna-8.html">Praděd -Ovčárna</a></td>
+				<td>20</td>
+				<td></td>
+				<td>prachový</td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/premyslov-628.html">Přemyslov</a></td>
+				<td class="sudy">30</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ramzova-9.html">Ramzová</a></td>
+				<td>40</td>
+				<td></td>
+				<td></td>
+				<td>v provozu</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-annaberg-andelska-hora.html">Ski Annaberg - Andělská hora</a></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-areal-kares--kouty-nad-desnou-1290.html">Ski areál Kareš - Kouty nad Desnou</a></td>
+				<td></td>
+				<td>0</td>
+				<td>technický</td>
+				<td>v provozu</td>
+				<td>6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-areal-kaste-1655.html">Ski areál Kaste</a></td>
+				<td class="sudy">40</td>
+				<td class="sudy"></td>
+				<td class="sudy">technický</td>
+				<td class="sudy">v provozu</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/skiareal-certak-pod-pradedem-1644.html">Skiareál Čerťák pod Pradědem</a></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/skiareal-koprivna-pod-pradedem-1353.html">Skiareál Kopřivná pod Pradědem</a></td>
+				<td class="sudy">90</td>
+				<td class="sudy"></td>
+				<td class="sudy">technický</td>
+				<td class="sudy"></td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/skiareal-panorama--stedrakova-lhota-1311.html">Skiareál Panorama - Štědrákova Lhota</a></td>
+				<td>25</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>15.2.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/sportpark-frantiskov-262.html">Sportpark Františkov</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">16.3.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/sindelna-635.html">Šindelná</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>29.3.2022</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/vankuv-kopec-677.html">Vaňkův kopec</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">7.4.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/vernirovice--brnenka-789.html">Vernířovice - Brněnka</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>4.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/zlate-hory-dolni-udoli-1656.html">Zlaté Hory - Dolní Údolí</a></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Jestřebí hory</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/radvanice-273.html">Radvanice</a></td>
+				<td></td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Jistebnická vrchovina</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/moninec-664.html">Monínec</a></td>
+				<td class="sudy">75</td>
+				<td class="sudy"></td>
+				<td class="sudy">technický</td>
+				<td class="sudy">v provozu</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Jizerské hory</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/bedrichov-10.html">Bedřichov</a></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/desna-cerna-ricka-619.html">Desná - Černá Říčka</a></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">technický</td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/filip-skiareal-smrzovka-1654.html">FILIP skiareál Smržovka</a></td>
+				<td>8</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/jested-12.html">Ješted</a></td>
+				<td class="sudy">30</td>
+				<td class="sudy">0</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/josefuv-dul--ski-lucifer-1300.html">Josefův Důl - Ski Lucifer</a></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/korenov-prichovice-117.html">Kořenov - Příchovice</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/korenov-rejdice-265.html">Kořenov - Rejdice</a></td>
+				<td>45</td>
+				<td>5</td>
+				<td>technický</td>
+				<td></td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/obri-sud--javornik-1257.html">Obří sud - Javorník</a></td>
+				<td class="sudy">40</td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">v provozu</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/selsky-dvur-albrechtice-1328.html">Selský Dvůr Albrechtice</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>29.3.2022</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/severak-264.html">Severák</a></td>
+				<td class="sudy">75</td>
+				<td class="sudy">3</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/tanvaldsky-spicak-14.html">Tanvaldský Špičák</a></td>
+				<td>65</td>
+				<td>3</td>
+				<td>technický</td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/zasada-237.html">Zásada</a></td>
+				<td class="sudy">30</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">6.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Králický Sněžník</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/dolni-morava-239.html">Dolní Morava</a></td>
+				<td>80</td>
+				<td>1</td>
+				<td>technický</td>
+				<td>v provozu</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-areal-paprsek-828.html">Paprsek</a></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-areal-kralicak-1258.html">Ski areál Kraličák</a></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Krkonoše</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/benecko-118.html">Benecko</a></td>
+				<td class="sudy">80</td>
+				<td class="sudy">0</td>
+				<td class="sudy">prachový</td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/cerny-dul-152.html">Černý Důl</a></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/dolni-dvur-238.html">Dolní dvůr</a></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/dolni-dvur--luisino-udoli-680.html">Dolní Dvůr - Luisino údolí</a></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/harrachov-15.html">Harrachov</a></td>
+				<td class="sudy">40</td>
+				<td class="sudy">3</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">v provozu</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/herlikovice-33.html">Herlíkovice</a></td>
+				<td>50</td>
+				<td>0</td>
+				<td>technický</td>
+				<td></td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/horni-misecky-medvedin-149.html">Horní Mísečky - Medvědín</a></td>
+				<td class="sudy">50</td>
+				<td class="sudy">0</td>
+				<td class="sudy">technický</td>
+				<td class="sudy"></td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/jablonec-nad-jizerou-622.html">Jablonec nad Jizerou</a></td>
+				<td>10</td>
+				<td></td>
+				<td>technický</td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/janske-lazne-cerna-hora-16.html">Janské Lázně - Černá Hora</a></td>
+				<td class="sudy"></td>
+				<td class="sudy">0</td>
+				<td class="sudy">zmrzlý</td>
+				<td class="sudy">v provozu</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/knezicky-vrch-268.html">Kněžický Vrch</a></td>
+				<td>50</td>
+				<td></td>
+				<td>technický</td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/mala-upa-150.html">Malá Úpa</a></td>
+				<td class="sudy">25</td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">v provozu</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/mlade-buky-151.html">Mladé Buky</a></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/paseky-nad-jizerou-621.html">Paseky nad Jizerou</a></td>
+				<td class="sudy">80</td>
+				<td class="sudy"></td>
+				<td class="sudy">technický</td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/pec-pod-snezkou-17.html">Pec pod Snežkou</a></td>
+				<td></td>
+				<td></td>
+				<td>zmrzlý</td>
+				<td>v provozu</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/penkavci-vrch-245.html">Pěnkavčí vrch</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/petrikovice-634.html">Petříkovice</a></td>
+				<td>40</td>
+				<td>0</td>
+				<td>technický</td>
+				<td>částečný provoz</td>
+				<td>6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/prkenny-dul--family-skipark-681.html">Prkenný důl - Family Skipark</a></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/rokytnice-nad-jizerou-18.html">Rokytnice nad Jizerou</a></td>
+				<td>110</td>
+				<td>0</td>
+				<td>technický</td>
+				<td>v provozu</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/skiareal-spindleruv-mlyn-1651.html">Skiareál Špindlerův Mlýn</a></td>
+				<td class="sudy">70</td>
+				<td class="sudy">0</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">v provozu</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/skiresort-cerna-hora-pec-1652.html">SkiResort ČERNÁ HORA – PEC</a></td>
+				<td></td>
+				<td>0</td>
+				<td>zmrzlý</td>
+				<td>v provozu</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/strazne-624.html">Strážné</a></td>
+				<td class="sudy">40</td>
+				<td class="sudy"></td>
+				<td class="sudy">technický</td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/svoboda-nad-upou-1643.html">Svoboda nad Úpou</a></td>
+				<td></td>
+				<td>0</td>
+				<td>zmrzlý</td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/spindleruv-mlyn-svaty-petr-19.html">Špindlerův Mlýn - Svatý Petr</a></td>
+				<td class="sudy">70</td>
+				<td class="sudy">0</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">v provozu</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/velka-upa-267.html">Velká Úpa</a></td>
+				<td></td>
+				<td>0</td>
+				<td>zmrzlý</td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/vitkovice-153.html">Vítkovice</a></td>
+				<td class="sudy">30</td>
+				<td class="sudy">3</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/vysoke-nad-jizerou-623.html">Vysoké nad Jizerou</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td>technický</td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/zacler-prkenny-dul-20.html">Žacléř - Prkenný Důl</a></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Krušné hory</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/bournak-21.html">Bouřňák</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>29.3.2022</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/bozi-dar-23.html">Boží Dar</a></td>
+				<td class="sudy">100</td>
+				<td class="sudy"></td>
+				<td class="sudy">technický</td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/bozi-dar--novako-1327.html">Boží Dar - Novako</a></td>
+				<td>40</td>
+				<td></td>
+				<td>technický</td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/bublava-244.html">Bublava</a></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/cesky-jiretin-762.html">Český Jiřetín</a></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/fichtelberg-1646.html">Fichtelberg</a></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">v provozu</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/klinovec-22.html">Klínovec</a></td>
+				<td>80</td>
+				<td>0</td>
+				<td>technický</td>
+				<td>v provozu</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/klinovec-jih-269.html">Klínovec - Jih</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">29.3.2022</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/kliny-271.html">Klíny</a></td>
+				<td>50</td>
+				<td>0</td>
+				<td>technický</td>
+				<td>v provozu</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/novako-jachymov-1657.html">Novako - Jáchymov</a></td>
+				<td class="sudy">50</td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/nove-hamry--nad-kostelem-1653.html">Nové Hamry - Nad kostelem</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>28.12.2025</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/plesivec--abertamy-1336.html">Plešivec - Abertamy</a></td>
+				<td class="sudy">80</td>
+				<td class="sudy">5</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">v provozu</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/pysna-275.html">Pyšná</a></td>
+				<td>40</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/telnice-243.html">Telnice</a></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>nezařazeno</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/chotoun-u-prahy-665.html">Chotouň u Prahy</a></td>
+				<td>50</td>
+				<td>1</td>
+				<td>technický</td>
+				<td></td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-kvasejovice-1659.html">SKI Kvasejovice</a></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Oderské vrchy</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/park-sportu-hruba-voda-1330.html">PARK SPORTU Hrubá Voda</a></td>
+				<td>80</td>
+				<td></td>
+				<td></td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-potstat-787.html">Ski Potštát</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">10</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/tosovice-hei-park629.html">Tošovice</a></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Orlické hory</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/cenkovice-26.html">Čenkovice</a></td>
+				<td class="sudy">35</td>
+				<td class="sudy">5</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ceska-trebova-peklak-626.html">Česká Třebová - Peklák</a></td>
+				<td>40</td>
+				<td>7</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ceske-petrovice-261.html">České Petrovice</a></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/destne-24.html">Deštné</a></td>
+				<td>130</td>
+				<td></td>
+				<td>technický</td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/kacencina-sjezdovka-1288.html">Kačenčina sjezdovka</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">v provozu</td>
+				<td class="sudy">23.10.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/na-dlouhych-honech--dlouhonovice-778.html">Na Dlouhých Honech - Dlouhoňovice</a></td>
+				<td>40</td>
+				<td>1</td>
+				<td>zmrzlý</td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/nella--bartosovice-776.html">Nella - Bartošovice</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">4.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/orlicke-zahori-1658.html">Orlické Záhoří</a></td>
+				<td>70</td>
+				<td>0</td>
+				<td>technický</td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/privrat-160.html">Přívrat</a></td>
+				<td class="sudy">15</td>
+				<td class="sudy">1</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ricky-25.html">Říčky</a></td>
+				<td>20</td>
+				<td>0</td>
+				<td>technický</td>
+				<td>v provozu</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/sedlonov-775.html">Sedloňov</a></td>
+				<td class="sudy">10</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-areal-olesnice-v-o-h-251.html">Ski Areál Olešnice v O.h.</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-park-cervena-voda-1261.html">Ski Park Červená voda</a></td>
+				<td class="sudy">50</td>
+				<td class="sudy">5</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-centrum-zdobnice-633.html">Zdobnice</a></td>
+				<td>40</td>
+				<td>2</td>
+				<td>technický</td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Pálavské vrchy</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/nemcicky-u-breclavi-277.html">Němčicky u Břeclavi</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">v provozu</td>
+				<td class="sudy">5.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Slavkovský les</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/marianske-lazne-274.html">Mariánské Lázně</a></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Smrčiny</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/as-631.html">Aš</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">6.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Šumava</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/hochficht-1645.html">Hochficht</a></td>
+				<td>55</td>
+				<td>0</td>
+				<td>technický</td>
+				<td>v provozu</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/kocourov-1335.html">Kocourov</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">13.12.2024</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/kubova-hut-119.html">Kubova Huť</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>10.4.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/lipno-156.html">Lipno</a></td>
+				<td class="sudy">100</td>
+				<td class="sudy">5</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">v provozu</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/nove-hute-155.html">Nové Hutě</a></td>
+				<td>5</td>
+				<td></td>
+				<td></td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-areal-ceske-zleby-1301.html">Ski areál České Žleby</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">10.4.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-kvilda-1303.html">Ski Kvilda</a></td>
+				<td>60</td>
+				<td>2</td>
+				<td>technický</td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/zadov-27.html">Zadov</a></td>
+				<td class="sudy">75</td>
+				<td class="sudy">5</td>
+				<td class="sudy">technický</td>
+				<td class="sudy"></td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/zelezna-ruda-belveder-630.html">Železná Ruda - Belveder</a></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/zelezna-ruda-nad-nadrazim-30.html">Železná Ruda - Nad nádražím</a></td>
+				<td class="sudy">40</td>
+				<td class="sudy">0</td>
+				<td class="sudy">technický</td>
+				<td class="sudy"></td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/zelezna-ruda-spicak-29.html">Železná Ruda - Špičák</a></td>
+				<td>50</td>
+				<td>0</td>
+				<td>technický</td>
+				<td>v provozu</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Vysočina</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/bystre-hamry-250.html">Bystré Hamry</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/cerinek-u-jihlavy-643.html">Čeřínek u Jihlavy</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/fajtuv-kopec-246.html">Fajtův kopec</a></td>
+				<td class="sudy">60</td>
+				<td class="sudy">0</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">částečný provoz</td>
+				<td class="sudy">6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/chotebor-sv-anna-162.html">Chotěboř - Sv. Anna</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>12.11.2023</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/kadlecak-770.html">Kadlečák</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/kremesnik-1236.html">Křemešník</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/luka-nad-jihlavou-639.html">Luka nad Jihlavou</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/nove-mesto-na-morave-157.html">Nové Město na Moravě</a></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td>nejedou</td>
+				<td>8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/olesnice-na-morave-637.html">Olešnice</a></td>
+				<td class="sudy">40</td>
+				<td class="sudy"></td>
+				<td class="sudy">technický</td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-areal-dalecin-638.html">Ski Areál Dalečín</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>13.12.2024</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-jalovec-792.html">Ski Jalovec</a></td>
+				<td class="sudy">0</td>
+				<td class="sudy">0</td>
+				<td class="sudy"></td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">13.12.2024</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-jimramov-640.html">Ski Jimramov</a></td>
+				<td>80</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-klub-hlinsko-773.html">Ski klub Hlinsko</a></td>
+				<td class="sudy">70</td>
+				<td class="sudy">0</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">částečný provoz</td>
+				<td class="sudy">6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/ski-nutrie-1346.html">Ski Nutrie</a></td>
+				<td>0</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/skiareal-hodonin-u-kunstatu-1357.html">Skiareál Hodonín u Kunštátu</a></td>
+				<td class="sudy">20</td>
+				<td class="sudy">0</td>
+				<td class="sudy">prachový</td>
+				<td class="sudy">nejedou</td>
+				<td class="sudy">8.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/sacberk-636.html">Šacberk</a></td>
+				<td>70</td>
+				<td>0</td>
+				<td>technický</td>
+				<td>v provozu</td>
+				<td>6.12.2026</td>
+			</tr>
+			
+			<tr>
+				<td class="sudy"><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/vysoka-795.html">Vysoká</a></td>
+				<td class="sudy">50</td>
+				<td class="sudy">0</td>
+				<td class="sudy">technický</td>
+				<td class="sudy">v provozu</td>
+				<td class="sudy">6.12.2026</td>
+			</tr>
+			
+				</table>
+				
+				<table cellpadding="2" cellspacing="1" style="margin:10px 0 15px 0; width:100%">
+					<col style="width:135px; text-align:left"/><col style="text-align:center"/><col style="text-align:center"/><col style="text-align:center"/><col style="width:110px; text-align:center"/><col style="width:60px; text-align:right"/>
+					<tr>
+						<th>Zábřežská vrchovina</th>
+						<th>Sníh</th>
+						<th>Nový</th>
+						<th>Typ</th>
+						<th>Vleky</th>
+						<th>Údaje z</th>
+					</tr>
+			
+			<tr>
+				<td><a class="y2" href="https://www.lyzovani.cz/snehove-zpravodajstvi/lyzarsky-areal-kladky-827.html">Lyžařský areál Kladky</a></td>
+				<td>10</td>
+				<td>0</td>
+				<td></td>
+				<td>nejedou</td>
+				<td>6.12.2026</td>
+			</tr>
+			
+				</table>
+			
+                 <p>Aktuální sněhové podmínky na horách. Provoz ve střediscích a areálech.</p><p>Sněhové zpravodajství je realizováno ve spolupráci se serverem <a href="http://www.holidayinfo.cz" target="blank">www.holidayinfo.cz</a> a středisky.</p>
+		<div class="zpet1"><a href="javascript:history.back()"><img src="https://www.lyzovani.cz/images/zpet.jpg" alt="Zpět"/></a></div>
+	</div>
+
+	</main>
+	<aside class="sloupec-bocni" aria-label="Doplňkový obsah">
+	<div class="reklama-slot slot-da"><div id="da_square"></div></div><div class="reklama-slot slot-da" data-plocha="da_square_II" data-ctverec2><div></div></div></aside>
+				</div>
+			</div>
+			</div>
+		</div>
+<script>(function(){var f=document.getElementById('da_fullbanner');if(!f)return;var s=f.parentNode,n=s.nextElementSibling,po=null;
+while(n&&n.matches('nav.lz-drobecky,h1,p.lz-podnadpis,nav[class*="lz-cipy"],p.lz-razeni,section.lz-hero,script,style')){po=n;n=n.nextElementSibling;}
+if(po)po.parentNode.insertBefore(s,po.nextSibling);})();</script>
+<script>(function(){var e=document.querySelector('[data-ctverec2]');if(!e)return;
+var b=e.closest('aside'),k=b&&b.parentElement,m=e.getBoundingClientRect().bottom,i,c;if(!k)return;
+for(i=0;i<b.children.length;i++){c=b.children[i];if(c.offsetHeight){m=Math.max(m,c.getBoundingClientRect().bottom);}}
+/* čtverce se teprve načtou: místo pro oba (2 × 300 px a mezery) */
+if(window.matchMedia('(min-width: 1024px)').matches&&k.getBoundingClientRect().bottom-m>=640){e.firstChild.id='da_square_II';}else{e.parentNode.removeChild(e);}})();</script>
+
+<footer class="lz-paticka">
+	<div class="lz-obal lz-paticka-sloupce">
+		<div><b>Lyžování.cz</b><p>Kam jet lyžovat – sníh, provoz, webkamery a ceny skipasů na jednom místě.</p></div>
+		<div><b>Služba</b><ul>
+			<li><a href="https://www.lyzovani.cz/snehove-zpravodajstvi-stav-snehu/">Sníh a provoz</a></li>
+			<li><a href="https://www.lyzovani.cz/kde-se-lyzuje.asp">Kde se lyžuje</a></li>
+			<li><a href="https://www.lyzovani.cz/vleky-sjezdovky-informace/">Areály</a></li>
+			<li><a href="https://www.lyzovani.cz/online-webkamery.asp">Webkamery</a></li>
+			<li><a href="https://www.lyzovani.cz/cenik-ceny-skipasu-ceska-republika.asp">Ceny skipasů</a></li>
+			<li><a href="https://www.lyzovani.cz/predpoved-pocasi.asp">Počasí</a></li>
+		</ul></div>
+		<div><b>Další</b><ul>
+			<li><a href="https://www.lyzovani.cz/zpravicky.asp">Zprávičky</a></li>
+			<li><a href="https://www.lyzovani.cz/akce-ve-strediscich.asp">Kalendář akcí</a></li>
+			<li><a href="https://www.lyzovani.cz/clanky.asp">Články</a></li>
+			<li><a href="https://www.lyzovani.cz/svetovy-pohar-v-lyzovani.asp">FIS a závody</a></li>
+			<li><a href="https://www.lyzovani.cz/online-firmy.asp">Katalog firem</a></li>
+			<li><a href="https://www.lyzovani.cz/jarni-prazdniny.asp">Jarní prázdniny</a></li>
+		</ul></div>
+		<div><b>O webu</b><ul>
+			<li><a href="https://www.lyzovani.cz/ostatni-kontakty.asp">Kontakt</a></li>
+			<li><a href="https://www.lyzovani.cz/ostatni-kontakty.asp#ochrana-osobnich-udaju">Ochrana osobních údajů</a></li>
+			<li><button type="button" class="lz-odkaz-tlacitko" onclick="window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];googlefc.callbackQueue.push({'CONSENT_API_READY':function(){googlefc.showRevocationMessage();}});">Nastavení souhlasů</button></li>
+			
+		</ul></div>
+	</div>
+	<div class="lz-obal lz-copy">&copy; 2000–2026 Lyžování.cz</div>
+</footer>
+<script src="https://www.lyzovani.cz/js/lz-2026.js?v=a8eac77a44" defer></script>
+
+<script>
+(function () {
+	function spust(ucely, fn) { if (window.lzSouhlas) { window.lzSouhlas(ucely, fn); } else { fn(); } }
+	// TOPlist – neukládá cookies, počítá se bez souhlasu (rozhodnutí vlastníka 23. 10. 2026)
+	(function () {
+		var i = new Image(1, 1);
+		i.alt = '';
+		i.src = 'https://toplist.cz/dot.asp?id=23751&http=' + encodeURIComponent(document.referrer) + '&wi=' + screen.width + '&he=' + screen.height + '&cd=' + screen.colorDepth + '&t=' + encodeURIComponent(document.title);
+	})();
+	// stará značka Universal Analytics odstraněna 23. 10. 2026 (sběr ukončen 7/2023), GA4 je v hlavičce (gtag)
+
+	window.pp_gemius_identifier = '..fq_LB048XQuczSKGteb5dSLVVswcLOUghkCMg4O_r.17';
+
+	// Gemius – měření návštěvnosti: jen se souhlasem (1, 8, 9)
+	spust([1, 8, 9], function () {
+		function gemius_pending(i) { window[i] = window[i] || function() {var x = window[i+'_pdata'] = window[i+'_pdata'] || []; x[x.length]=arguments;};}
+		gemius_pending('gemius_hit'); gemius_pending('gemius_event'); gemius_pending('pp_gemius_hit'); gemius_pending('pp_gemius_event');
+		var gt = document.createElement('script'), s = document.getElementsByTagName('script')[0];
+		gt.async = true; gt.src = 'https://gacz.hit.gemius.pl/xgemius.js'; s.parentNode.insertBefore(gt, s);
+	});
+})();
+</script>
+
+	</body>
+	</html>

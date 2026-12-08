@@ -1,72 +1,115 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="cs" class="fx">
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="/css/fushift-theme.css">
-    <script src="/js/fushift-theme.js"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ski Monitor — Beskydy | fushift.fun</title>
-    <meta name="topbar-section" content="Ski Monitor">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/css/fushift-theme.css">
+<script src="/js/fushift-theme.js"></script>
+<title>Kam dnes na lyže – Beskydy | fushift.fun</title>
+<meta name="description" content="Sníh, vleky, večerní lyžování a autobus z Frýdku-Místku pro všechny areály do 60 km. Doporučení, kam dnes vyrazit.">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/open-props/easings.min.css">
+<link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
-<script src="/js/topbar.js"></script>
-
 <div class="page">
-    <div class="hero">
-        <div class="hero-label">Live Conditions</div>
-        <h1>Ski Monitor<br><span>Beskydy.</span></h1>
-        <p class="hero-sub">Aktuální stav lyžařských středisek v okolí Frýdku-Místku — Szczyrk, Zlatník, Bílá. Automaticky aktualizováno.</p>
-    </div>
 
-    <div class="status-bar">
-        <span class="status-dot"></span>
-        <span class="status-text">Data: <strong>Live</strong></span>
-        <span class="status-sep"></span>
-        <span class="status-text">Zdroj: Gemini AI analýza + webové scrapy</span>
-        <span class="status-sep"></span>
-        <span class="status-text" id="last-updated">Načítám...</span>
-    </div>
+  <header class="top">
+    <a class="crumb" href="/">fushift.fun</a>
+    <span class="crumb-sep">/</span>
+    <span class="crumb crumb--here">lyže</span>
+    <span class="top-spacer"></span>
+    <span class="fx-theme-slot"></span>
+  </header>
 
-    <div class="resorts-grid" id="resorts-container">
-        <!-- Skeleton loaders -->
-        <div class="resort-card">
-            <div class="resort-header"><div><div class="skeleton" style="width:140px;margin-bottom:8px;"></div><div class="skeleton" style="width:80px;height:12px;"></div></div></div>
-            <div class="resort-body"><div class="skeleton" style="margin-bottom:10px;"></div><div class="skeleton" style="width:60%;"></div></div>
-        </div>
-        <div class="resort-card">
-            <div class="resort-header"><div><div class="skeleton" style="width:120px;margin-bottom:8px;"></div><div class="skeleton" style="width:90px;height:12px;"></div></div></div>
-            <div class="resort-body"><div class="skeleton" style="margin-bottom:10px;"></div><div class="skeleton" style="width:70%;"></div></div>
-        </div>
+  <section class="hero" aria-labelledby="title">
+    <p class="label">Beskydy a okolí · do 60 km od Frýdku-Místku · autobusem</p>
+    <h1 id="title" class="display">Kam dnes <em>na lyže</em></h1>
+    <div class="hero-row">
+      <div class="seg" role="tablist" aria-label="Část dne">
+        <button type="button" role="tab" class="seg-btn" data-mode="day" aria-selected="true">
+          <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg>Přes den
+        </button>
+        <button type="button" role="tab" class="seg-btn" data-mode="evening" aria-selected="false">
+          <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg>Večer
+        </button>
+      </div>
+      <p class="stamp" id="stamp" aria-live="polite">Načítám data…</p>
     </div>
+  </section>
 
-    <div class="ai-card" id="ai-info">
-        <div class="ai-header">
-            <span class="ai-icon">✨</span>
-            <span class="ai-title">AI Analýza podmínek</span>
-        </div>
-        <div class="ai-body" id="ai-reasons"></div>
-    </div>
+  <div class="banner" id="banner" hidden></div>
 
-    <div class="page-footer">
-        <span>⛷️ Ski Monitor · Beskydy</span>
-        <a href="/">← fushift.fun</a>
+  <section class="pick" id="pick" aria-label="Doporučení">
+    <div class="pick-main skeleton"></div>
+    <div class="pick-alt">
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
     </div>
+  </section>
+
+  <section class="list" aria-labelledby="list-title">
+    <div class="list-head">
+      <h2 id="list-title" class="headline">Všechny areály</h2>
+      <div class="filters" role="group" aria-label="Filtr">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">Vše</button>
+        <button type="button" class="chip" data-filter="open" aria-pressed="false">V provozu</button>
+        <button type="button" class="chip" data-filter="evening" aria-pressed="false">Večer dnes</button>
+        <button type="button" class="chip" data-filter="bus" aria-pressed="false">Do 75 min busem</button>
+      </div>
+      <label class="sort">
+        <span class="label">Řadit</span>
+        <select id="sort">
+          <option value="score">podle doporučení</option>
+          <option value="km">podle vzdálenosti</option>
+          <option value="bus">podle cesty busem</option>
+          <option value="snow">podle sněhu</option>
+        </select>
+      </label>
+    </div>
+    <div class="table-head" aria-hidden="true">
+      <span>Areál</span><span>Provoz</span><span>Sníh</span><span>Počasí</span><span>Autobus z F-M</span><span>Večer</span><span>Skóre</span>
+    </div>
+    <ol class="rows" id="rows"></ol>
+    <p class="empty" id="empty" hidden>Tomuhle filtru teď nic neodpovídá.</p>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-col">
+      <h3 class="label">Jak počítám skóre</h3>
+      <p>Provoz a otevřené vleky 35 b., sníh 20 b., cesta autobusem 20 b. (doba, přestupy a poslední spoj zpět), počasí 10 b., vítr 10 b., večerní lyžování 5 b. Zavřený areál nebo areál bez spoje zpět se do doporučení nedostane.</p>
+      <p>Před cestou si spoj ověř v <a href="https://idos.cz/vlakyautobusy/spojeni/?f=Fr%C3%BDdek-M%C3%ADstek&amp;fc=1" target="_blank" rel="noopener">IDOS</a> a provoz na webu areálu.</p>
+    </div>
+    <div class="foot-col">
+      <h3 class="label">Zdroje</h3>
+      <ul class="sources" id="sources">
+        <li>Zdroj dat: <a href="https://www.holidayinfo.cz" target="_blank" rel="noopener">www.holidayinfo.cz</a>, © Sitour CZ</li>
+        <li><a href="https://www.lyzovani.cz" target="_blank" rel="noopener">lyzovani.cz</a>, weby areálů</li>
+        <li>Počasí: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)</li>
+        <li>Spojení: <a href="https://transitous.org" target="_blank" rel="noopener">Transitous</a>, data dopravců, © přispěvatelé <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></li>
+      </ul>
+    </div>
+    <p class="foot-note"><a href="/">fushift.fun</a> · Ski Monitor v2</p>
+  </footer>
 </div>
 
-<script src="script.js"></script>
-<script>
-// Upgrade existing script output to use new card template
-// Intercept the existing renderResorts/renderCards functions
-document.addEventListener('DOMContentLoaded', () => {
-    const now = new Date();
-    document.getElementById('last-updated').innerHTML =
-        `Aktualizováno: <strong>${now.toLocaleTimeString('cs-CZ', {hour:'2-digit',minute:'2-digit'})}</strong>`;
-});
-</script>
+<template id="tpl-row">
+  <li class="row" data-status="">
+    <button type="button" class="row-main" aria-expanded="false">
+      <span class="c-name"><span class="r-name"></span><span class="r-place"></span></span>
+      <span class="c-status"><span class="badge r-status"></span><span class="r-lifts mono"></span></span>
+      <span class="c-snow"><span class="r-snow"></span><span class="r-snow-sub muted"></span></span>
+      <span class="c-weather"><span class="r-temp"></span><span class="r-wind muted"></span></span>
+      <span class="c-bus"><span class="r-bus"></span><span class="r-bus-sub muted"></span></span>
+      <span class="c-eve"><span class="badge r-eve"></span></span>
+      <span class="c-score"><span class="r-score mono"></span></span>
+    </button>
+    <div class="row-detail" hidden></div>
+  </li>
+</template>
+
+<script src="vendor/gsap/gsap.min.js" defer></script>
+<script src="assets/app.js" defer></script>
 </body>
 </html>

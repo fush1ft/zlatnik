@@ -1,0 +1,3 @@
+# Ski Monitor (fushift.fun/zlatnik) — data fetcher. Install for user admin on node1 (see deploy/DEPLOY.md step 5).
+# Every 30 minutes; fetch.php locks itself so runs never overlap; bus connections refresh once per day on the first run after midnight.
+*/30 * * * * cd /var/www/html/zlatnik && /usr/bin/php fetch.php --quiet >> /home/admin/logs/zlatnik-fetch.log 2>&1
