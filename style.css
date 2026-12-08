@@ -2,15 +2,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-    --bg-color: #F7F6F3;
-    --card-color: #FFFFFF;
-    --border-color: #EAEAEA;
+    --bg-color: var(--fx-bg);
+    --card-color: var(--fx-surface);
+    --border-color: var(--fx-border);
     --primary-color: #1F6C9F; /* Pastel Blue */
     --success-color: #346538; /* Pastel Green */
     --danger-color: #9F2F2D;  /* Pastel Red */
     --warning-color: #956400; /* Muted Gold */
-    --text-color: #111111;
-    --muted-color: #62615E;
+    --text-color: var(--fx-text);
+    --muted-color: var(--fx-text-muted);
     
     --font-heading: 'Instrument Serif', Georgia, serif;
     --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -188,13 +188,13 @@ h1 span {
 }
 
 .badge-open {
-    background: #EDF3EC;
+    background: var(--fx-surface-2);
     color: var(--success-color);
     border: 1px solid rgba(52, 101, 56, 0.15);
 }
 
 .badge-closed {
-    background: #FDEBEC;
+    background: var(--fx-surface-2);
     color: var(--danger-color);
     border: 1px solid rgba(159, 47, 45, 0.15);
 }
